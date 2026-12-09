@@ -1,0 +1,369 @@
+/* =========================================================
+   Case study styles, shared by every case study page.
+   Page frame: cover → sticky sidebar + story column → next project.
+   Content blocks: see blocks.html for every block with sample markup.
+   ========================================================= */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Placeholder icon for case study media boxes */
+.cs .ph::before {
+  content: ""; width: 32px; height: 32px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='m21 16-5-5-9 9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='m21 16-5-5-9 9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.media {
+  position: relative; overflow: hidden; border-radius: 8px; background: var(--placeholder);
+  display: grid; place-items: center;
+}
+.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Cover ---------- */
+/* Desktop/tablet: nav sits on top of the cover image */
+@media (min-width: 810px) {
+  .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
+  /* Light nav over the dimmed scene cover */
+  .cs .nav a { color: rgba(255, 255, 255, .78); }
+  .cs .nav a:hover, .cs .nav a[aria-current="page"] { color: #fff; }
+}
+.cs-cover { position: relative; overflow: hidden; height: 818px; background: var(--placeholder); display: grid; place-items: center; }
+.cs-cover > img, .cs-cover > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Screenshot frames ----------
+   Screenshots sit on a shared background image, kept as its own file.
+   To change every frame: replace images/backgrounds/screenshot-bg.png (any size; it's scaled to fill).
+   To change one page: set --shot-bg on that page's <body>, e.g.
+   <body class="cs" style="--shot-bg: url('images/backgrounds/other.png')">
+   Markup: <div class="shot"><img …></div>
+           add class="phone" to a phone screenshot; put a desktop + phone img in one .shot.pair for a side-by-side pair. */
+.cs { --shot-bg: url("images/backgrounds/screenshot-bg.png"); --shot-color: #D7D7D7; }
+.shot {
+  display: flex; align-items: center; justify-content: center; gap: 4%;
+  padding: 7% 8%; border-radius: 8px;
+  background: var(--shot-color) var(--shot-bg) center / cover no-repeat;
+}
+.shot img {
+  display: block; min-width: 0; flex: 1 1 auto; width: 100%; height: auto;
+  border-radius: 8px; box-shadow: 0 10px 36px rgba(40, 32, 24, .16);
+}
+.shot img.phone { flex: 0 0 auto; width: 24%; border-radius: 14px; }
+/* .bare: for images that already include their own grey background and card (no extra frame) */
+.shot img.bare { box-shadow: none; border-radius: 0; }
+.cs-section .after-fig { margin-top: 24px; }
+.shot.phones { gap: 3%; padding: 6% 5%; }
+.shot.phones img.phone { width: 22%; }
+.shot.solo-phone img.phone { width: 34%; }
+.shot.pair { padding: 6% 5%; gap: 3%; }
+.split .shot { padding: 8% 7%; }
+.split .shot.solo-phone img.phone { width: 52%; }
+/* Cover version: full-bleed background, screenshot centered below the nav */
+.cs-cover.shot { padding: 88px 8% 56px; border-radius: 0; }
+.cs-cover.shot > img { position: static; width: auto; height: auto; max-width: min(1200px, 100%); max-height: 100%; object-fit: contain; }
+/* Pixel-art scene behind the cover, dimmed on case study pages (the home cards show it bright) */
+.cs-cover.shot.scene {
+  background: linear-gradient(rgba(14, 26, 28, .5), rgba(14, 26, 28, .5)), var(--scene) center / cover no-repeat;
+}
+.cs-cover.shot.scene > img { box-shadow: 0 24px 64px rgba(0, 0, 0, .35); border-radius: 8px; }
+/* Size cover images against the cover itself so the box keeps the image's shape (and the shadow hugs it) */
+.cs-cover.shot.scene { container-type: size; }
+.cs-cover.shot.scene > img { flex: none; max-width: min(1200px, 100cqw); max-height: 100cqh; }   /* don't stretch to fill the cover row */
+.cs-cover.shot.scene > img.map-card { border-radius: 1.9% / 2.5%; }   /* match the corners drawn into the map image */
+/* Several phones side by side on a cover */
+.cs-cover .devices { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 64px); }
+.cs-cover .devices .device { --w: clamp(96px, 20vw, 290px); }
+/* Laptop playing a screen recording on a cover */
+.cs-cover .laptop { --w: min(940px, 80vw); }
+.cs-cover .video-toggle { right: 20px; bottom: 18px; }
+.shot .device img { border-radius: calc(var(--w) * .13); box-shadow: none; }
+
+/* ---------- Layout: sticky sidebar + story column ---------- */
+.cs-layout { padding-top: 48px; }
+.cs-aside { display: none; }
+.cs-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 16px; line-height: 24px; color: var(--ink);
+}
+.cs-back svg { width: 16px; height: 16px; transition: transform .2s; }
+.cs-back:hover svg { transform: translateX(-3px); }
+.cs-back-inline { margin-bottom: 32px; }
+
+/* Project title above the TL;DR */
+.cs-title {
+  margin-bottom: 48px; padding-bottom: 32px;
+  border-bottom: 1px solid rgba(79, 64, 50, .14);   /* thin rule between the title and the TL;DR */
+  font-family: var(--serif); font-weight: 500;
+  font-size: 56px; line-height: 60px; letter-spacing: -0.04em; text-wrap: balance;
+}
+
+@media (min-width: 1200px) {
+  .cs-layout { display: grid; grid-template-columns: 265px minmax(0, 1fr); column-gap: 20px; padding-top: 72px; }
+  .cs-aside { display: block; position: sticky; top: 32px; align-self: start; }
+  .cs-back-inline { display: none; }
+  .cs-title { font-size: 64px; line-height: 68px; margin-top: -8px; }
+}
+.cs-index { list-style: none; margin-top: 32px; display: flex; flex-direction: column; }
+.cs-index a {
+  display: block; padding: 8px 0;
+  font-size: 14px; line-height: 24px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #8A847C; transition: color .2s;
+}
+.cs-index a:hover, .cs-index a.active { color: var(--ink); }
+
+/* ---------- Sections ---------- */
+.cs-section { padding-bottom: 120px; scroll-margin-top: 32px; }
+/* The TL;DR ends in a short facts row, so it needs less room before the Problem card */
+#tldr.cs-section { padding-bottom: 72px; }
+.label {
+  font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+}
+.cs-section h2 {
+  margin-top: 16px;
+  font-family: var(--serif); font-weight: 500;
+  font-size: 32px; line-height: 40px; letter-spacing: -0.025em; text-wrap: balance;
+}
+.cs-section h3 { font-size: 20px; line-height: 28px; font-weight: 400; }
+.cs-section p { font-size: 16px; line-height: 24px; }
+.cs-section .label { font-size: 12px; line-height: 16px; }
+.cs-section h2 + p { margin-top: 16px; }
+.block { margin-top: 64px; }
+.block > p { margin-top: 12px; }
+.stack-16 > * + * { margin-top: 16px; }
+
+/* TL;DR facts */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+.facts ul { list-style: none; margin-top: 8px; }
+.facts li { font-size: 16px; line-height: 24px; }
+
+/* Impact numbers: the first thing a recruiter should see */
+.impact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.stat { background: var(--surface); border-radius: 8px; padding: 20px; }
+.stat strong {
+  display: block; font-family: var(--serif); font-weight: 500;
+  font-size: 40px; line-height: 44px; letter-spacing: -0.03em;
+}
+.stat span { display: block; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* Callout cards (problem statement, key insight) */
+.callout { background: var(--surface); border-radius: 12px; padding: 32px 36px; }
+.callout .big {
+  margin-top: 16px;
+  font-family: var(--serif); font-weight: 500;
+  font-size: 28px; line-height: 36px; letter-spacing: -0.02em;
+}
+.callout .title {
+  font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 32px; letter-spacing: -0.02em;
+}
+.callout p:last-child { margin-top: 12px; }
+.callout .big + p { font-style: italic; }   /* the How-might-we question */
+/* "The problem" label: still small caps, but darker, heavier and more spaced so it reads as a title */
+.cs-section .callout .label { font-size: 13px; font-weight: 500; letter-spacing: 0.14em; color: var(--ink); }
+/* Accent bar down the left edge. Set --accent per page (e.g. Beecology yellow). */
+.callout.accent { position: relative; overflow: hidden; }
+.callout.accent::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent, var(--ink)); }
+
+/* Three-up labelled media grid */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.grid-3 figure .media { height: 196px; margin-top: 8px; }
+
+/* Journey / pain-point steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 16px; margin-top: 24px; list-style: none; }
+.steps .label { text-align: center; }
+.steps blockquote {
+  margin-top: 8px; min-height: 196px; padding: 16px;
+  display: grid; place-items: center; text-align: center;
+  background: var(--surface); border-radius: 8px;
+  font-size: 16px; line-height: 24px;
+}
+
+/* ---------- Carousel ---------- */
+.carousel { position: relative; margin-top: 24px; background: var(--surface); border-radius: 8px; padding: 40px 40px 24px; }
+.track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; }
+.slide .media { height: 460px; background: var(--placeholder); }
+.slide figcaption { margin-top: 24px; }
+.slide figcaption h3 + p { margin-top: 8px; }
+.slide figcaption.caption { margin-top: 16px; text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+.car-btn {
+  position: absolute; top: 270px; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.85); color: var(--ink); display: grid; place-items: center;
+  box-shadow: 0 1px 4px rgba(79,64,50,.12); transition: opacity .2s;
+}
+.car-btn svg { width: 16px; height: 16px; }
+.car-btn[disabled] { opacity: 0; pointer-events: none; }
+/* Wireframe carousel: whole images on their own light grey, no cropping */
+.carousel.wires { background: var(--shot-color); padding: 24px 24px 20px; }
+.carousel.wires .slide .media { display: flex; align-items: center; justify-content: center; height: 560px; padding: 32px; background: var(--shot-color); }
+.carousel.wires .slide .media > img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 10px 36px rgba(40, 32, 24, .16); }  /* each wireframe on its own white card */
+.carousel.wires .car-btn { top: 304px; }
+.car-prev { left: 12px; }
+.car-next { right: 12px; }
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
+/* Pause / Play for auto-advancing carousels, sits level with the dots */
+.car-toggle {
+  position: absolute; right: 16px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .7); color: var(--ink); font: 500 12px/16px var(--sans);
+}
+.car-toggle:hover { background: #fff; }
+.car-toggle svg { width: 12px; height: 12px; }
+.dots button {
+  width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--ink); opacity: .25; transition: opacity .2s, width .2s;
+}
+.dots button[aria-current="true"] { opacity: .8; width: 16px; border-radius: 3px; }
+
+/* Learnings */
+.wide-media { height: 474px; margin-top: 24px; }
+.takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
+.takeaways p { margin-top: 12px; }
+
+/* Stat cards with a word or short phrase instead of a number */
+.stat.word strong { font-size: 26px; line-height: 32px; letter-spacing: -0.02em; }
+
+/* Two-up media grid (before/after, comparisons) */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.grid-2 figure .media { height: 320px; margin-top: 8px; }
+
+/* Full-width media with optional caption */
+.full { margin-top: 24px; }
+.full .media { height: 474px; }
+/* Add .natural to a .media box to show the whole image at its own shape instead of a fixed height */
+.media.natural { height: auto !important; display: block; }
+.media.natural > img { height: auto; }
+.fig-caption { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* Text beside an image; add .flip to put the image on the left */
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center; }
+.split.flip { grid-template-columns: 7fr 5fr; }
+.split.flip > .media, .split.flip > .shot { order: -1; }
+.split > .media { height: 360px; }
+.split h3 + p { margin-top: 8px; }
+.split ul { margin-top: 12px; padding-left: 20px; }
+.split li { font-size: 16px; line-height: 24px; }
+.split li + li { margin-top: 6px; }
+
+/* Pull quote */
+.quote { border-left: 2px solid var(--ink); padding: 4px 0 4px 24px; }
+.cs-section .block.quotes { margin-top: 32px; }
+.quotes .quote + .quote { margin-top: 24px; }
+.quotes .quote { border-left-color: var(--accent, var(--ink)); }
+.cs-section .quotes .quotes-after { margin-top: 32px; }
+.quote p {
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: 24px !important; line-height: 32px !important; letter-spacing: -0.015em;
+}
+.quote cite { display: block; margin-top: 12px; font-style: normal; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* Next project */
+.next { display: flex; justify-content: flex-end; padding-bottom: 96px; }
+.next a {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+}
+.next svg { width: 16px; height: 16px; transition: transform .2s; }
+.next a:hover svg { transform: translateX(3px); }
+
+/* ---------- Tablet ---------- */
+/* ---------- Wireframe comparison charts (hard-coded bars) ---------- */
+.wf-compare { --wf-hl: var(--accent, var(--ink)); --wf-base: #D9D3CA; }
+.wf-chart { margin-top: 40px; }
+/* Thin rule between charts, same as the line under the page title */
+.wf-chart + .wf-chart { margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(79, 64, 50, .14); }
+.wf-takeaway { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.wf-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; }
+.wf-chart-head h4 { font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }  /* same small caps as "11 students", but bold */
+.wf-dir { font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+/* Stacked preference bar: segment widths are counts out of 11 */
+.wf-stack { display: flex; gap: 2px; height: 44px; margin-top: 16px; }
+.wf-seg {
+  flex: var(--v) 1 0; display: flex; align-items: center; padding: 0 14px; border-radius: 4px;
+  background: var(--wf-base); color: var(--ink); font-size: 14px; white-space: nowrap; overflow: hidden;
+}
+.wf-seg.is-hl { background: var(--wf-hl); font-weight: 500; }
+.wf-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; list-style: none; font-size: 14px; line-height: 20px; color: var(--muted); }
+.wf-legend li { display: flex; align-items: center; gap: 8px; }
+.wf-legend li::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--wf-base); }
+.wf-legend li.is-hl { color: var(--ink); font-weight: 500; }
+.wf-legend li.is-hl::before { background: var(--wf-hl); }
+.wf-legend li.is-zero::before { background: none; box-shadow: inset 0 0 0 1px var(--wf-base); }
+
+/* Horizontal bars: zero baseline on the left, values labeled at the bar end */
+.wf-bars { display: grid; grid-template-columns: 112px 1fr; row-gap: 10px; margin-top: 16px; }
+.wf-row { display: contents; }
+.wf-name { align-self: center; padding-right: 16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.wf-row.is-hl .wf-name { color: var(--ink); font-weight: 500; }
+.wf-track { display: flex; align-items: center; gap: 10px; height: 28px; border-left: 1px solid #BDB5AA; }
+.wf-bar { flex: none; width: calc(var(--v) * (100% - 64px)); height: 20px; border-radius: 0 4px 4px 0; background: var(--wf-base); }
+.wf-row.is-hl .wf-bar { background: var(--wf-hl); }
+.wf-val { font-size: 14px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wf-row.is-hl .wf-val { color: var(--ink); font-weight: 500; }
+.wf-scale {
+  display: flex; justify-content: space-between; margin: 6px 0 0 112px; width: calc(100% - 112px - 64px);
+  font-size: 12px !important; line-height: 16px !important; color: var(--muted);
+}
+
+/* Accessible table version of the same data */
+.wf-table { margin-top: 32px; font-size: 14px; }
+.wf-table summary { cursor: pointer; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.wf-table table { margin-top: 16px; width: 100%; border-collapse: collapse; }
+.wf-table caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
+.wf-table th, .wf-table td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(79, 64, 50, .14); font-weight: 400; vertical-align: top; }
+.wf-table thead th { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+@media (max-width: 1199.98px) {
+  .cs-cover { height: 640px; }
+  .cs-cover .laptop { --w: min(700px, 82vw); }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 809.98px) {
+  .cs-cover { height: 520px; margin-top: calc(64px + var(--safe-top)); }
+  .cs-cover .laptop { --w: 74vw; }
+  .cs-cover .video-toggle { right: 10px; bottom: 8px; }
+  .cs-cover.shot { height: auto; padding: 32px 24px; }
+  .cs-cover.shot.scene { container-type: normal; }   /* height follows the image here */
+  .cs-cover.shot.scene > img { flex: 1 1 auto; width: 100%; max-width: 100%; max-height: none; }
+  .shot { padding: 8% 6%; border-radius: 6px; }
+  .shot img { border-radius: 4px; }
+  .shot img.phone { border-radius: 8px; }
+  .cs-layout { padding-top: 40px; }
+  .cs-back-inline { margin-bottom: 24px; }
+  .cs-title { margin-bottom: 32px; padding-bottom: 24px; font-size: 44px; line-height: 48px; }
+  .cs-section { padding-bottom: 80px; }
+  #tldr.cs-section { padding-bottom: 56px; }
+  .cs-section h2 { font-size: 28px; line-height: 36px; }
+  .block { margin-top: 48px; }
+  .facts { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .impact { grid-template-columns: 1fr; gap: 8px; }
+  .callout { padding: 24px; }
+  .callout .big { font-size: 24px; line-height: 32px; }
+  .grid-3, .grid-2, .steps, .takeaways, .split, .split.flip { grid-template-columns: 1fr; }
+  .grid-2 figure .media { height: 240px; }
+  .split { gap: 20px; }
+  .split > .media, .split.flip > .media { order: -1; height: 260px; }
+  .split > .shot, .split.flip > .shot { order: -1; }
+  .full .media { height: 260px; }
+  .quote p { font-size: 20px !important; line-height: 28px !important; }
+  .steps blockquote { min-height: 140px; }
+  .carousel { padding: 16px 16px 16px; margin-inline: -8px; }
+  .slide .media { height: 420px; }
+  .car-btn { display: none; }
+  .carousel.wires { padding: 12px 12px 16px; }
+  .carousel.wires .slide .media { height: auto; padding: 16px 8px 20px; }
+  .carousel.wires .slide .media > img { height: auto; }
+  .wide-media { height: 260px; }
+  .takeaways { gap: 32px; }
+  .next { justify-content: flex-start; padding-bottom: 80px; }
+  .wf-bars { grid-template-columns: 104px 1fr; }
+  .wf-name { padding-right: 12px; white-space: nowrap; }
+  .wf-scale { margin-left: 104px; width: calc(100% - 104px - 64px); }
+  .wf-seg { padding: 0 10px; font-size: 13px; }
+  .wf-table { overflow-x: auto; }
+}

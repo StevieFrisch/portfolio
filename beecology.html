@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<title>Beecology — Stevie Frisch</title>
+<meta name="description" content="Redesigning Beecology, a citizen science web app for tracking pollinators, so volunteers and researchers can use it on any device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body class="cs" style="--accent: #FFBD00;">
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="#">Resume</a>
+    <a href="#">Photography</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<!-- COVER: the redesigned desktop app, full-bleed (2880 × 1636 ideal) -->
+<div class="cs-cover shot scene" style="--scene: url('images/backgrounds/scene-beecology.webp');">
+  <div class="laptop"><div class="laptop-screen"><div class="safari">
+    <div class="safari-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="url"></span></div>
+    <video class="cover-video" src="images/beecology/cover-video.mp4" poster="images/beecology/cover-video-poster.jpg" width="1440" height="810" muted loop playsinline preload="auto" aria-label="A cursor clicking through the redesigned Beecology web app: Home, the Beedex, a bee profile, Logs, picking an abdomen pattern, and the Complete Log review"></video>
+  </div></div></div>
+  <button class="car-toggle video-toggle" type="button" aria-label="Pause video"></button>
+</div>
+
+<div class="wrap cs-layout">
+
+  <aside class="cs-aside" aria-label="Case study sections">
+    <a class="cs-back" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <ul class="cs-index"></ul>
+  </aside>
+
+  <main>
+    <a class="cs-back cs-back-inline" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <h1 class="cs-title">Beecology</h1>
+
+    <!-- ===== TL;DR ===== -->
+    <section class="cs-section" id="tldr" data-nav="TL;DR">
+      <p class="label">TL;DR</p>
+      <h2>Overview</h2>
+      <p>Beecology is a project I worked on in conjunction with UMass Amherst. It is a citizen science app where volunteers log pollinators and the native plants they visit. I contributed to this project by modifying the navigation and creating a new interface from scratch for desktop and mobile. Working as and alongside software engineers, this project was an overhaul of the interface and served primarily as a usability update.</p>
+
+      <div class="facts">
+        <div><p class="label">Role</p><ul><li>Product Designer</li><li>Software Engineer</li></ul></div>
+        <div><p class="label">Team</p><ul><li>Mattheus Faria</li><li>Colin Fyock</li><li>William Dufault</li></ul></div>
+        <div><p class="label">Timeline</p><ul><li>Nov 2023 – May 2024</li><li>Aug – Dec 2026</li></ul></div>
+        <div><p class="label">Tools</p><ul><li>Figma</li><li>Bulma</li><li>Claude</li><li>React</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ===== PROBLEM ===== -->
+    <section class="cs-section" id="problem" data-nav="Problem">
+      <div class="callout accent">
+        <p class="label">The problem</p>
+        <p class="big">Researchers depend on high-quality data, but the app made contributing hard and confusing for students, both on desktop and mobile.</p>
+        <p>How might we make logging pollinator sightings detailed enough for research, yet easy enough that it never feels like a chore?</p>
+      </div>
+    </section>
+
+    <!-- ===== BACKGROUND ===== -->
+    <section class="cs-section" id="background" data-nav="Background">
+      <p class="label">Background</p>
+      <h2>Issues with the old app</h2>
+      <p>The layout was originally mobile-centric and didn’t span the width of a full computer screen. The menus were cluttered, the collection process wasn’t clear, and the framework of the entire app was outdated and vulnerable to security flaws.</p>
+      <figure class="full">
+        <div class="media natural"><img src="images/beecology/old-vs-new.png" alt="The old mobile-first Beecology homepage next to the redesigned desktop homepage with a floating dock and Collect button" width="2048" height="1308" loading="lazy"></div>
+        <figcaption class="fig-caption">The old mobile-first layout (left) and the redesign (right).</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== RESEARCH ===== -->
+    <section class="cs-section" id="research" data-nav="Research">
+      <p class="label">Research</p>
+      <h2>Talking to the app’s core user base</h2>
+      <p>I interviewed students and researchers who use Beecology regularly.</p>
+
+      <!-- Interview quotes -->
+      <div class="block quotes">
+        <blockquote class="quote">
+          <p>“The app is not great, but the data collection is what we need it for.”</p>
+          <cite>Student, Beecology contributor</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“Student data seems to be very hit or miss. We often have to go in and change it to make sense.”</p>
+          <cite>Researcher, UMass Amherst</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“I feel like if the app was easier to use, we would want to use it more outside the classroom.”</p>
+          <cite>Student, Beecology contributor</cite>
+        </blockquote>
+        <p class="quotes-after">It was clear both the students and the researchers were begging for a better experience when recording data, which began to crystallize the direction this project would take.</p>
+      </div>
+    </section>
+
+    <!-- ===== DESIGN ===== -->
+    <section class="cs-section" id="design" data-nav="Design">
+      <p class="label">Design</p>
+      <h2>Prototyping a data collection form with a clearer structure</h2>
+      <p>I built three different Figma wireframes and used them to conduct usability testing with students, focusing on accuracy, time, and difficulty. I also gave them the option to choose their favorite of the three flows.</p>
+
+      <div class="carousel wires" data-autoplay="3000" aria-roledescription="carousel" aria-label="Wireframes for logging a sighting">
+        <div class="track">
+          <figure class="slide"><div class="media"><img src="images/beecology/wireframe-long-form.webp" alt="Wireframe flow for logging a sighting on one long form: photo, type and pattern at the top; location, date, notes, Save draft and Submit at the bottom; and a summary of missing fields with links to each" width="2000" height="1712" loading="lazy"></div><figcaption class="caption">Direction 1: one long form, with a summary that links to any missing fields.</figcaption></figure>
+          <figure class="slide"><div class="media"><img src="images/beecology/wireframe-step-by-step.webp" alt="Wireframe flow for logging a sighting in five steps with a progress bar: add a photo, choose bee or butterfly, match the pattern, where and when, then review and submit" width="2000" height="1070" loading="lazy"></div><figcaption class="caption">Direction 2: five short steps with a progress bar and a final review.</figcaption></figure>
+          <figure class="slide"><div class="media"><img src="images/beecology/wireframe-quick-log.webp" alt="Wireframe flow for a quick log: snap a photo, pick from suggested matches, save it as a draft, and finish drafts later from My logs" width="2000" height="1246" loading="lazy"></div><figcaption class="caption">Direction 3: snap a photo, pick a suggested match, and finish the details later.</figcaption></figure>
+        </div>
+      </div>
+
+      <!-- Wireframe comparison: hard-coded charts. Widths use --v (value ÷ scale max). -->
+      <div class="block wf-compare">
+        <p>I brought these wireframes to a class and was able to test them on 11 students, collecting data along with a short survey.</p>
+
+        <figure class="wf-chart">
+          <div class="wf-chart-head"><h4>Preferred flow</h4><span class="wf-dir">11 students</span></div>
+          <div class="wf-stack" role="img" aria-label="Preferred flow, 11 students: Single form 0, Step by step 8, Photo first 3.">
+            <span class="wf-seg is-hl" style="--v: 8" aria-hidden="true">Step by step · 8</span>
+            <span class="wf-seg" style="--v: 3" aria-hidden="true">Photo first · 3</span>
+          </div>
+          <ul class="wf-legend" aria-hidden="true">
+            <li class="is-zero">Single form · 0</li>
+            <li class="is-hl">Step by step · 8</li>
+            <li>Photo first · 3</li>
+          </ul>
+          <figcaption class="wf-takeaway">It was clear there was a winner in this category. Step by step was preferred by the majority of students.</figcaption>
+        </figure>
+
+        <figure class="wf-chart">
+          <div class="wf-chart-head"><h4>Entries without data errors (of 11)</h4><span class="wf-dir">Higher is better ↑</span></div>
+          <div class="wf-bars" role="img" aria-label="Entries without data errors, out of 11. Higher is better. Single form 9, Step by step 11, Photo first 10.">
+            <div class="wf-row" aria-hidden="true"><span class="wf-name">Single form</span><span class="wf-track"><span class="wf-bar" style="--v: .818"></span><span class="wf-val">9</span></span></div>
+            <div class="wf-row is-hl" aria-hidden="true"><span class="wf-name">Step by step</span><span class="wf-track"><span class="wf-bar" style="--v: 1"></span><span class="wf-val">11</span></span></div>
+            <div class="wf-row" aria-hidden="true"><span class="wf-name">Photo first</span><span class="wf-track"><span class="wf-bar" style="--v: .909"></span><span class="wf-val">10</span></span></div>
+          </div>
+          <p class="wf-scale" aria-hidden="true"><span>0</span><span>11</span></p>
+          <figcaption class="wf-takeaway">Step by step proved to be the most accurate of the three. Having accurate data is crucial for a project like this.</figcaption>
+        </figure>
+
+        <figure class="wf-chart">
+          <div class="wf-chart-head"><h4>Median time to log a sighting</h4><span class="wf-dir">Lower is better ↓</span></div>
+          <div class="wf-bars" role="img" aria-label="Median time to log a sighting. Lower is better. Single form 1 minute 21 seconds, Step by step 1 minute 44 seconds, Photo first 2 minutes 4 seconds.">
+            <div class="wf-row" aria-hidden="true"><span class="wf-name">Single form</span><span class="wf-track"><span class="wf-bar" style="--v: .54"></span><span class="wf-val">1m 21s</span></span></div>
+            <div class="wf-row is-hl" aria-hidden="true"><span class="wf-name">Step by step</span><span class="wf-track"><span class="wf-bar" style="--v: .693"></span><span class="wf-val">1m 44s</span></span></div>
+            <div class="wf-row" aria-hidden="true"><span class="wf-name">Photo first</span><span class="wf-track"><span class="wf-bar" style="--v: .827"></span><span class="wf-val">2m 04s</span></span></div>
+          </div>
+          <p class="wf-scale" aria-hidden="true"><span>0</span><span>2m 30s</span></p>
+          <figcaption class="wf-takeaway">Though Step by step wasn’t the fastest, once errors are accounted for it traded a marginal increase in time for a significant gain in accuracy. Photo first likely took longer because students spent time on the log page taking the photo.</figcaption>
+        </figure>
+
+        <figure class="wf-chart">
+          <div class="wf-chart-head"><h4>Difficulty rating (7 is hardest)</h4><span class="wf-dir">Lower is better ↓</span></div>
+          <div class="wf-bars" role="img" aria-label="Average difficulty rating from 1, easiest, to 7, hardest. Lower is better. Single form 4.8, Step by step 4.1, Photo first 3.7.">
+            <div class="wf-row" aria-hidden="true"><span class="wf-name">Single form</span><span class="wf-track"><span class="wf-bar" style="--v: .686"></span><span class="wf-val">4.8</span></span></div>
+            <div class="wf-row is-hl" aria-hidden="true"><span class="wf-name">Step by step</span><span class="wf-track"><span class="wf-bar" style="--v: .586"></span><span class="wf-val">4.1</span></span></div>
+            <div class="wf-row" aria-hidden="true"><span class="wf-name">Photo first</span><span class="wf-track"><span class="wf-bar" style="--v: .529"></span><span class="wf-val">3.7</span></span></div>
+          </div>
+          <p class="wf-scale" aria-hidden="true"><span>0</span><span>7</span></p>
+          <figcaption class="wf-takeaway">Students felt Photo first was the easiest, but Step by step was not far behind.</figcaption>
+        </figure>
+
+        <details class="wf-table">
+          <summary>View as a table</summary>
+          <table>
+            <caption>Wireframe comparison, 11 students</caption>
+            <thead><tr><th scope="col">Wireframe</th><th scope="col">Preferred by</th><th scope="col">Entries without data errors (of 11)</th><th scope="col">Median time</th><th scope="col">Difficulty (1–7)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Single form</th><td>0</td><td>9</td><td>1m 21s</td><td>4.8</td></tr>
+              <tr><th scope="row">Step by step</th><td>8</td><td>11</td><td>1m 44s</td><td>4.1</td></tr>
+              <tr><th scope="row">Photo first</th><td>3</td><td>10</td><td>2m 04s</td><td>3.7</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+
+      <div class="callout accent block">
+        <p class="title">Prototype Testing Takeaways</p>
+        <p>Though it might seem like the photo first option was a good route forward, we had to consider functionality for when the phone doesn’t have service. Since this is a web app rather than one installed on the phone, photo first would have needed its own way for students to take and store photos without a connection. Additionally, the implementation of the camera module proved too complicated for the current scope of the project, so that ultimately had to be dropped.</p>
+      </div>
+    </section>
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="cs-section" id="solution" data-nav="Solution">
+      <p class="label">The solution</p>
+      <h2>A log that’s easy to get right</h2>
+      <p>Step by step became the winner after testing, so it became the backbone of the redesign. Logging a sighting is eight steps, and the app is simplified around it. The interface was also updated with a modern, improved feel.</p>
+
+      <figure class="full">
+        <div class="shot phones">
+          <img class="phone" src="images/beecology/screens/phone-collect-capture.jpg" alt="Step 1, Capture: choose bee or butterfly and crop the photo to the bee" width="922" height="1999" loading="lazy">
+          <img class="phone" src="images/beecology/screens/phone-collect-abdomen.jpg" alt="Step 2, Abdomen Pattern: a grid of bee illustrations to match the color bands" width="922" height="1999" loading="lazy">
+          <img class="phone" src="images/beecology/screens/phone-collect-species.jpg" alt="Step 5, Species: the best match, Tri-colored bumble bee, with other likely bees below" width="922" height="1999" loading="lazy">
+          <img class="phone" src="images/beecology/screens/phone-collect-complete.jpg" alt="Step 8, Complete Log: a summary of patterns, date and location, each with an Edit link" width="922" height="1999" loading="lazy">
+        </div>
+        <figcaption class="fig-caption">Capture, match the pattern, confirm the species, and review the log.</figcaption>
+      </figure>
+      <p class="after-fig">Each step asks one question, and the progress bar shows how far along you are, giving you peace of mind about how much is left. There is a final review that lets you check everything before saving.</p>
+
+      <div class="block split">
+        <div>
+          <p>Instead of typing descriptions, students tap the illustration that matches what they saw, so every entry uses the same terms researchers do.</p>
+          <ul>
+            <li>“I’m not sure” lets students skip a step instead of guessing</li>
+            <li>Save as draft on every step, so a log can be finished later</li>
+            <li>The app suggests the most likely species from the patterns picked</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="images/beecology/screens/desktop-collect-abdomen.jpg" alt="The Abdomen Pattern step on desktop: the photo, a large preview of the chosen pattern, and a grid of options with Not sure and Next buttons" width="2000" height="1125" loading="lazy"></div>
+      </div>
+
+      <div class="block">
+        <p>Menus are gone. A single floating dock holds Home, Beedex and Logs, with a round Collect button beside it so logging a sighting is always one tap away. It works the same on desktop and phone.</p>
+        <figure class="full">
+          <div class="shot pair">
+            <img src="images/beecology/screens/desktop-02-beedex-bees.jpg" alt="The Beedex bee guide on desktop" width="2000" height="1125" loading="lazy">
+            <img class="phone" src="images/beecology/screens/phone-02-beedex-bees.jpg" alt="The same Beedex bee guide on a phone" width="922" height="2000" loading="lazy">
+          </div>
+          <figcaption class="fig-caption">The Beedex on desktop and phone.</figcaption>
+        </figure>
+      </div>
+
+      <div class="block">
+        <p>The tutorials on the old app were sluggish and extremely hard to understand. The new step-by-step tutorial was a very important addition to the final project.</p>
+        <figure class="full">
+          <div class="shot"><img src="images/beecology/screens/desktop-07-tutorial-bees.png" alt="The Logging a sighting tutorial: step cards on the left and an outline of all eight steps on the right" width="2000" height="1125" loading="lazy"></div>
+          <figcaption class="fig-caption">The tutorial breaks logging into eight short steps, with an outline on the right for jumping between them.</figcaption>
+        </figure>
+      </div>
+
+      <div class="block split flip">
+        <div>
+          <p>I built the first redesign into the production app, then rebuilt the front end from scratch so every screen here can be clicked through.</p>
+          <ul>
+            <li>2023–24: shipped to production with Bulma, plus dozens of accessibility and usability fixes</li>
+            <li>2026: rebuilt as a working React prototype, published on GitHub Pages</li>
+          </ul>
+          <p style="margin-top: 16px;"><a href="https://steviefrisch.github.io/beecology_2026/" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">Try the live prototype ↗</a></p>
+        </div>
+        <div class="shot solo-phone"><img class="phone" src="images/beecology/screens/phone-01-home.jpg" alt="The Beecology home screen on a phone, with a bottom tab bar and Collect button" width="922" height="2000" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ===== LEARNINGS ===== -->
+    <section class="cs-section" id="learnings" data-nav="Learnings">
+      <p class="label">Learnings</p>
+      <h2>Key Takeaways</h2>
+      <figure class="full">
+        <div class="media natural"><img src="images/beecology/wpi-poster.jpg" alt="Our WPI research poster, Implementing a New Beecology Project Web App Interface" width="2048" height="1536" loading="lazy"></div>
+        <figcaption class="fig-caption">Our WPI project poster.</figcaption>
+      </figure>
+      <p class="block"><a href="https://digital.wpi.edu/concern/student_works/6682x803v?locale=en" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">Read the full project report ↗</a></p>
+    </section>
+
+    <!-- ===== FUTURE WORKS ===== -->
+    <section class="cs-section" id="future" data-nav="Future works">
+      <div class="split" style="align-items: start;">
+        <div>
+          <p class="label">Future works</p>
+          <h2>Adding a Dashboard</h2>
+          <p>One future direction for this project is a dashboard layout, one that could make the home screen more functional. The current home screen was a request of the sponsor, but future meetings with the sponsor could reveal an interest in changing the way the app is perceived from the home screen.</p>
+        </div>
+        <div class="shot"><img src="images/beecology/screens/desktop-dashboard.jpg" alt="A dashboard concept for the home screen: a greeting, stats for logs and species found, recent logs, a map of nearby sightings, and bees flying this month" width="2000" height="1896" loading="lazy"></div>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Next case study">
+      <a href="urban-detour.html">The Urban Detour
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="case-study.js"></script>
+</body>
+</html>

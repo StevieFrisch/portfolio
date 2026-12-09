@@ -1,0 +1,199 @@
+/* =========================================================
+   Shared styles: tokens, base, header/nav, footer, placeholders
+   Used by every page. Page-specific styles live in each page.
+   Breakpoints (match reference): phone < 810, tablet 810–1199, desktop ≥ 1200
+   ========================================================= */
+
+:root {
+  --bg: #FFFEFC;
+  --ink: #4F4032;          /* headlines, active nav, body */
+  --muted: #756F67;        /* nav, tags, labels */
+  --card-title: #535353;
+  --surface: #F3F0EB;      /* callouts, carousels, cards inside case studies */
+  --footer-bg: #4F4132;
+  --footer-ink: #FFFEFC;
+  --footer-link: #D5CEC4;
+  --placeholder: #EFEBE4;
+  --placeholder-ink: #A39A8E;
+
+  --serif: "Newsreader", "Reckless", Georgia, serif;
+  --sans: "Inter", "Graphik", Arial, sans-serif;
+
+  --radius: 16px;
+
+  /* iPhone safe areas (0 on devices without a notch, Dynamic Island, or home bar) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+
+.wrap { width: 85%; max-width: 1200px; margin: 0 auto; }
+
+/* ---------- Header / nav ---------- */
+.nav { display: flex; justify-content: center; gap: 96px; padding-top: 44px; }
+.nav a {
+  font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); transition: color .2s;
+}
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+
+/* Phone-only header pieces (name + menu button), hidden on larger screens */
+.header-bar { display: none; }
+.brand {
+  font-family: var(--serif); font-weight: 500;
+  font-size: 20px; line-height: 28px; letter-spacing: -0.03em; color: var(--ink);
+}
+.menu-btn {
+  appearance: none; border: 0; background: none; cursor: pointer; color: var(--ink);
+  width: 44px; height: 44px; margin-right: -13px; display: grid; place-items: center;
+}
+.menu-btn svg { width: 18px; height: 12px; overflow: visible; }
+.menu-btn .icon-close { display: none; width: 12px; height: 12px; }
+.site-header.open .menu-btn .icon-open { display: none; }
+.site-header.open .menu-btn .icon-close { display: block; }
+
+/* ---------- Image / video placeholders ---------- */
+/* Delete the .ph block and drop an <img> or <video> in its place when ready */
+.ph {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px; text-align: center;
+  color: var(--placeholder-ink); font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.ph svg { width: 32px; height: 32px; flex: none; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--footer-bg); color: var(--footer-ink); }
+.footer-inner {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 64px;
+  padding-top: 56px; padding-bottom: calc(96px + var(--safe-bottom));
+}
+.footer-inner h2 {
+  align-self: center;
+  font-family: var(--serif); font-weight: 500;
+  font-size: 24px; line-height: 32px; letter-spacing: -0.02em; max-width: 436px;
+}
+.footer-links { display: flex; justify-content: space-between; width: 374px; }
+/* Columns stretch to equal height; the copyright is pushed to the bottom so it lines up with the last Navigation link */
+.col { display: flex; flex-direction: column; }
+.col .copyright {
+  margin: auto 0 0; font-size: 14px; line-height: 24px; letter-spacing: 0; text-transform: none;
+  color: var(--footer-link); opacity: .7; white-space: nowrap;
+}
+.col p { font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 17px; }
+.col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.col a { font-size: 16px; line-height: 24px; color: var(--footer-link); transition: color .2s; }
+.col a:hover { color: var(--footer-ink); }
+
+/* ---------- Responsive ---------- */
+@media (min-width: 1200px) {
+  .wrap { width: 80%; }
+}
+
+/* Phone: pinned header with name + menu, edge-to-edge content with 24px gutters */
+@media (max-width: 809.98px) {
+  .wrap { width: 100%; padding-left: max(24px, var(--safe-left)); padding-right: max(24px, var(--safe-right)); }
+
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    height: calc(64px + var(--safe-top)); padding-top: var(--safe-top);
+    overflow: hidden; background: var(--bg);
+    transition: height .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .site-header.open { height: calc(256px + var(--safe-top)); }
+  .header-bar { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 max(24px, var(--safe-right)) 0 max(24px, var(--safe-left)); }
+  .nav { flex-direction: column; gap: 0; padding: 0 max(24px, var(--safe-right)) 16px max(24px, var(--safe-left)); }
+  .nav a { display: flex; align-items: center; height: 44px; }
+  .site-header:not(.open) .nav { visibility: hidden; transition: visibility 0s .35s; }
+
+  .footer-inner { grid-template-columns: 1fr; row-gap: 48px; padding-top: 64px; padding-bottom: calc(64px + var(--safe-bottom)); }
+  .footer-links { width: auto; }
+  .footer-inner h2 { grid-column: 1 / -1; max-width: none; }
+  .col p { margin-bottom: 12px; }
+  .col ul { gap: 0; }
+  .col a { display: inline-flex; align-items: center; height: 44px; }
+  .col .copyright { line-height: 44px; }
+}
+
+/* ---------- Phone frame (drawn in CSS) ----------
+   <div class="device" style="--w: 280px"><img src="screen.jpg" alt="…"></div>
+   --w sets the phone's width; everything else scales from it. */
+.device {
+  --w: 260px;
+  position: relative; flex: none; width: var(--w);
+  padding: calc(var(--w) * .035);
+  border-radius: calc(var(--w) * .165);
+  background: linear-gradient(145deg, #3b3b3d, #18181a 40%, #0d0d0e);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .12), 0 calc(var(--w) * .1) calc(var(--w) * .22) rgba(8, 20, 22, .45);
+}
+.device img { display: block; width: 100%; height: auto; border-radius: calc(var(--w) * .13); }
+.device::after {   /* the camera pill */
+  content: ""; position: absolute; left: 50%; top: calc(var(--w) * .06); transform: translateX(-50%);
+  width: calc(var(--w) * .28); height: calc(var(--w) * .08); border-radius: 999px; background: #050505;
+}
+
+/* ---------- Laptop frame (drawn in CSS, space grey MacBook Pro-style) ----------
+   <div class="laptop" style="--w: 520px">
+     <div class="laptop-screen">
+       <div class="safari">
+         <div class="safari-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">example.com</span></div>
+         <img src="screen.jpg" alt="…">
+       </div>
+     </div>
+   </div>
+   The .safari window is optional: an <img> can go straight inside .laptop-screen. */
+.laptop { --w: 520px; position: relative; flex: none; width: var(--w); filter: drop-shadow(0 calc(var(--w) * .03) calc(var(--w) * .045) rgba(8, 20, 22, .3)); }
+.laptop-screen {      /* thin black bezel inside a fine space grey lid edge */
+  position: relative;
+  padding: calc(var(--w) * .013) calc(var(--w) * .013) calc(var(--w) * .02);
+  border-radius: calc(var(--w) * .022) calc(var(--w) * .022) calc(var(--w) * .004) calc(var(--w) * .004);
+  background: #0a0a0b;
+  box-shadow: 0 0 0 calc(var(--w) * .0035) #6d6e73;
+}
+.laptop-screen > img { display: block; width: 100%; height: auto; border-radius: calc(var(--w) * .004); }
+.laptop-screen::before {   /* camera notch */
+  content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 1;
+  width: calc(var(--w) * .085); height: calc(var(--w) * .024);
+  border-radius: 0 0 calc(var(--w) * .008) calc(var(--w) * .008); background: #0a0a0b;
+}
+.laptop::after {   /* flat, squared-off space grey base with a small thumb recess */
+  content: ""; display: block; height: calc(var(--w) * .02); margin: 0 calc(var(--w) * -.05);
+  border-radius: calc(var(--w) * .002) calc(var(--w) * .002) calc(var(--w) * .012) calc(var(--w) * .012);
+  background:
+    linear-gradient(#2c2d30, #2c2d30) 50% 0 / calc(var(--w) * .13) calc(var(--w) * .007) no-repeat,
+    linear-gradient(#77787d, #55565b 45%, #3b3c40);
+}
+
+/* Illustrated Safari window inside the laptop screen */
+.safari { border-radius: calc(var(--w) * .006); overflow: hidden; background: #fff; }
+.safari-bar {
+  /* runs to the top of the screen so the camera notch dips into it; controls sit below the notch */
+  position: relative; display: flex; align-items: flex-end; justify-content: center;
+  height: calc(var(--w) * .05); padding-bottom: calc(var(--w) * .008); background: #f3f3f4; border-bottom: 1px solid #dcdcde;
+}
+.safari-bar .lights { position: absolute; left: calc(var(--w) * .016); bottom: calc(var(--w) * .0125); display: flex; gap: calc(var(--w) * .008); }
+.safari-bar .lights i { width: calc(var(--w) * .0115); height: calc(var(--w) * .0115); border-radius: 50%; background: #ff5f57; }
+.safari-bar .lights i + i { background: #febc2e; }
+.safari-bar .lights i + i + i { background: #28c840; }
+.safari-bar .url {
+  width: 44%; height: calc(var(--w) * .021); display: grid; place-items: center; border-radius: calc(var(--w) * .006);
+  background: #e6e6e9; color: #6b6b70; font: 500 calc(var(--w) * .0125)/1 var(--sans); letter-spacing: .01em; white-space: nowrap; overflow: hidden;
+}
+.safari > img, .safari > video { display: block; width: 100%; height: auto; }
+/* Optional desktop behind the window: add .desktop to .laptop-screen. Sky blue matches the scene. */
+.laptop-screen.desktop { --desk: #3aa0b1; }
+.laptop-screen.desktop .safari {
+  width: 95%; margin: calc(var(--w) * .024) auto calc(var(--w) * .018);
+  box-shadow: 0 calc(var(--w) * .006) calc(var(--w) * .02) rgba(0, 30, 40, .3);
+}
+.laptop-screen.desktop::after {   /* the blue desktop fills the screen area behind the window */
+  content: ""; position: absolute; z-index: -1; inset: calc(var(--w) * .013) calc(var(--w) * .013) calc(var(--w) * .02);
+  border-radius: calc(var(--w) * .004); background: var(--desk);
+}
+.laptop-screen.desktop { isolation: isolate; }

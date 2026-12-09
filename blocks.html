@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<meta name="robots" content="noindex">
+<title>Case Study Blocks — Stevie Frisch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="case-study.css">
+<style>
+  /* Reference-page only: a note under each block name */
+  .how { margin-top: 8px; color: var(--muted); font-size: 14px !important; line-height: 20px !important; }
+  .how code { font-size: 13px; background: var(--surface); padding: 1px 5px; border-radius: 4px; }
+  .demo { margin-top: 24px; }
+</style>
+</head>
+<body class="cs">
+<!--
+  BLOCK REFERENCE (private page, not linked from the site)
+  Every block a case study can use, with sample content.
+  To use one: copy the markup between its "copy" comments into a case study's <main>.
+  Wrap groups of blocks in <section class="cs-section" id="…" data-nav="Sidebar label">
+  so the sidebar picks them up. Inside a section, add class="block" to space blocks apart.
+-->
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="#">Resume</a>
+    <a href="#">Photography</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<div class="cs-cover">
+  <div class="ph">Cover · 2880 × 1636</div>
+</div>
+
+<div class="wrap cs-layout">
+  <aside class="cs-aside" aria-label="Blocks">
+    <a class="cs-back" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <ul class="cs-index"></ul>
+  </aside>
+
+  <main>
+    <h1 class="cs-title">Block reference</h1>
+    <section class="cs-section" id="b-heading" data-nav="Section heading">
+      <p class="label">Section heading</p>
+      <p class="how">Starts every section. Label, headline, one or two sentences.</p>
+      <div class="demo">
+        <!-- copy -->
+        <p class="label">Research</p>
+        <h2>What you looked at to understand the space</h2>
+        <p>One or two sentences on your methods.</p>
+        <!-- /copy -->
+      </div>
+    </section>
+
+    <section class="cs-section" id="b-facts" data-nav="Facts">
+      <p class="label">Facts</p>
+      <p class="how">Role, timeline, team, tools. Use 2–4 columns; it drops to 2 on phones.</p>
+      <!-- copy -->
+      <div class="facts">
+        <div><p class="label">Role</p><ul><li>Product Designer</li></ul></div>
+        <div><p class="label">Timeline</p><ul><li>MM/YYYY – MM/YYYY</li></ul></div>
+        <div><p class="label">Team</p><ul><li>Name</li><li>Name</li></ul></div>
+        <div><p class="label">Tools</p><ul><li>Figma</li></ul></div>
+      </div>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-stats" data-nav="Stats">
+      <p class="label">Stats</p>
+      <p class="how">Numbers when you have them. Add <code>word</code> to a stat (<code>class="stat word"</code>) for a short phrase instead.</p>
+      <!-- copy -->
+      <div class="impact">
+        <div class="stat"><strong>40%</strong><span>Faster task completion in usability tests</span></div>
+        <div class="stat"><strong>12</strong><span>Interviews with users and stakeholders</span></div>
+        <div class="stat word"><strong>Shipped</strong><span>Live in production</span></div>
+      </div>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-callout" data-nav="Callout">
+      <p class="label">Callout</p>
+      <p class="how">The problem statement, or a key insight. <code>.big</code> is the large serif line; use <code>.title</code> for a smaller heading.</p>
+      <div class="demo">
+        <!-- copy -->
+        <div class="callout">
+          <p class="label">The problem</p>
+          <p class="big">One or two sentences that set up the tension.</p>
+          <p>How might we…?</p>
+        </div>
+        <!-- /copy -->
+      </div>
+      <div class="callout block">
+        <p class="title">Key Insight</p>
+        <p>The single most important thing the research revealed.</p>
+      </div>
+    </section>
+
+    <section class="cs-section" id="b-full" data-nav="Full image">
+      <p class="label">Full-width image</p>
+      <p class="how">Hero screens, journey maps, diagrams. The caption is optional.</p>
+      <!-- copy -->
+      <figure class="full">
+        <div class="media"><div class="ph">Image · 1734 × 948</div></div>
+        <figcaption class="fig-caption">Optional caption.</figcaption>
+      </figure>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-grid2" data-nav="2-up grid">
+      <p class="label">2-up grid</p>
+      <p class="how">Before/after or side-by-side comparisons.</p>
+      <!-- copy -->
+      <div class="grid-2">
+        <figure><p class="label">Before</p><div class="media"><div class="ph">Image</div></div></figure>
+        <figure><p class="label">After</p><div class="media"><div class="ph">Image</div></div></figure>
+      </div>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-grid3" data-nav="3-up grid">
+      <p class="label">3-up grid</p>
+      <p class="how">Personas, research categories, small artifacts.</p>
+      <!-- copy -->
+      <div class="grid-3">
+        <figure><p class="label">One</p><div class="media"><div class="ph">Image</div></div></figure>
+        <figure><p class="label">Two</p><div class="media"><div class="ph">Image</div></div></figure>
+        <figure><p class="label">Three</p><div class="media"><div class="ph">Image</div></div></figure>
+      </div>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-split" data-nav="Text + image">
+      <p class="label">Text + image</p>
+      <p class="how">Explain one decision next to its screen. Add <code>flip</code> (<code>class="split flip"</code>) to put the image on the left.</p>
+      <!-- copy -->
+      <div class="split demo">
+        <div>
+          <h3>One design decision</h3>
+          <p>Why you made it, in a sentence or two.</p>
+          <ul><li>Optional supporting point</li><li>Optional supporting point</li></ul>
+        </div>
+        <div class="media"><div class="ph">Image</div></div>
+      </div>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-carousel" data-nav="Carousel">
+      <p class="label">Carousel</p>
+      <p class="how">Flows and iterations. Use <code>figcaption.caption</code> for short step captions, or an h3 + p for longer ones. Arrows and dots are added automatically.</p>
+      <!-- copy -->
+      <div class="carousel" aria-roledescription="carousel" aria-label="Describe the screens">
+        <div class="track">
+          <figure class="slide"><div class="media"><div class="ph">Screen 1</div></div><figcaption class="caption">Step caption</figcaption></figure>
+          <figure class="slide"><div class="media"><div class="ph">Screen 2</div></div><figcaption class="caption">Step caption</figcaption></figure>
+        </div>
+      </div>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-steps" data-nav="Steps">
+      <p class="label">Numbered steps</p>
+      <p class="how">A user journey or process, with a quote or note per step. Use any number of steps; 3 per row.</p>
+      <!-- copy -->
+      <ol class="steps">
+        <li><p class="label">[1] Step</p><blockquote>“A real quote.”</blockquote></li>
+        <li><p class="label">[2] Step</p><blockquote>“A real quote.”</blockquote></li>
+        <li><p class="label">[3] Step</p><blockquote>“A real quote.”</blockquote></li>
+      </ol>
+      <!-- /copy -->
+    </section>
+
+    <section class="cs-section" id="b-quote" data-nav="Quote">
+      <p class="label">Quote</p>
+      <p class="how">A user or stakeholder in their own words.</p>
+      <div class="demo">
+        <!-- copy -->
+        <blockquote class="quote">
+          <p>“A quote that captures how someone felt about the problem or the result.”</p>
+          <cite>Name, role</cite>
+        </blockquote>
+        <!-- /copy -->
+      </div>
+    </section>
+
+    <section class="cs-section" id="b-takeaways" data-nav="Takeaways">
+      <p class="label">Takeaways</p>
+      <p class="how">Two learnings side by side.</p>
+      <!-- copy -->
+      <div class="takeaways">
+        <div><h3>Takeaway one</h3><p>What you learned.</p></div>
+        <div><h3>Takeaway two</h3><p>What you learned.</p></div>
+      </div>
+      <!-- /copy -->
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="case-study.js"></script>
+</body>
+</html>

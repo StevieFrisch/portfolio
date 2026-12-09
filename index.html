@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<title>Stevie Frisch — Design Portfolio</title>
+<meta name="description" content="Stevie Frisch is a product designer in Boston, MA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Stand-ins for Reckless (serif) and Graphik (sans), which are paid fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ---------- Home: headline ---------- */
+  .hero {
+    text-align: left; padding: 67px 0 64px;
+    font-family: var(--serif); font-weight: 400;
+    font-size: 48px; line-height: 56px; letter-spacing: -0.04em; color: var(--ink);
+    width: 75%; max-width: 640px; margin: 0;
+    text-wrap: balance;
+  }
+
+  /* ---------- Home: case study cards ---------- */
+  .work { display: flex; flex-direction: column; gap: 76px; padding-bottom: 136px; }
+  .card { display: block; }
+  .meta { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+  .thumb {
+    position: relative; width: 100%; height: 552px;
+    border-radius: var(--radius); overflow: hidden;
+    background: var(--placeholder);
+  }
+  .thumb-inner {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);   /* a definite cell, so max-height % on the screenshot works */
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover .thumb-inner { transform: scale(1.02); }
+  /* Laptop and phone side by side, bottoms lined up */
+  .thumb-devices { display: flex; align-items: flex-end; gap: 40px; }
+  .thumb-devices .laptop { --w: 540px; }
+  .thumb-devices .device { --w: 168.4px; }   /* same height as the laptop (lid top to base) */
+  .thumb-devices img { width: 100%; height: auto; object-fit: initial; }
+  /* A single phone, same height as the Beecology pair */
+  .thumb-inner .thumb-phone { --w: 168.4px; }
+  .thumb-inner .thumb-phone img { width: 100%; height: auto; object-fit: initial; }
+  /* The map image has its own rounded corners; match them */
+  .thumb-inner img.map-card { border-radius: 1.9% / 2.5%; }
+  .thumb-inner img, .thumb-inner video { width: 100%; height: 100%; object-fit: cover; }
+  /* Pixel-art scene behind each thumbnail (bright on home), with the project screen floating on top */
+  .thumb-inner.scene { background: var(--scene) center / cover no-repeat; }
+  .thumb-inner img.thumb-shot {
+    width: auto; height: auto; max-width: 72%; max-height: 78%; object-fit: contain;
+    border-radius: 8px; box-shadow: 0 18px 48px rgba(10, 30, 30, .35);
+  }
+  .card .title { display: flex; flex-direction: column; gap: 2px; }
+  .card h3 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: 26px; line-height: 32px; letter-spacing: -0.02em; color: var(--card-title);
+  }
+  .card .subtitle { font-size: 15px; line-height: 22px; color: var(--muted); }
+  .card .tags {
+    font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+  }
+
+  @media (min-width: 1200px) {
+    .hero { font-size: 64px; line-height: 68px; max-width: 860px; }
+    .work { gap: 80px; }
+    .meta { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 8px 24px; }
+    .card .tags { margin-top: 10px; white-space: nowrap; }
+  }
+  @media (max-width: 809.98px) {
+    main.wrap { padding-top: calc(96px + var(--safe-top)); }
+    .hero { width: 100%; font-size: 40px; line-height: 44px; padding: 0 0 64px; }
+    .work { gap: 64px; padding-bottom: 96px; }
+    .meta { gap: 6px; }
+    .card h3 { font-size: 22px; line-height: 28px; }
+    .thumb-inner img.thumb-shot { max-width: 88%; }
+    .thumb-devices { gap: 14px; }
+    .thumb-devices .laptop { --w: 205px; }
+    .thumb-devices .device { --w: 64px; }
+    .thumb-inner .thumb-phone { --w: 150px; }
+    .card .subtitle { font-size: 14px; line-height: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="#">Resume</a>
+    <a href="#">Photography</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="hero">Hi, I’m Stevie, a product designer who builds for community.</h1>
+
+  <section class="work" aria-label="Case studies">
+    <a class="card" href="beecology.html">
+      <div class="thumb"><div class="thumb-inner scene" style="--scene: url('images/backgrounds/scene-beecology.webp');">
+        <div class="thumb-devices">
+          <div class="laptop"><div class="laptop-screen"><div class="safari">
+            <div class="safari-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="url"></span></div>
+            <img src="images/beecology/screens/desktop-01-home.jpg" alt="The redesigned Beecology home screen in a browser on a laptop" width="2000" height="1125">
+          </div></div></div>
+          <div class="device"><img src="images/beecology/screens/phone-01-home.jpg" alt="The same home screen on a phone" width="922" height="2000"></div>
+        </div>
+      </div></div>
+      <div class="meta">
+        <div class="title">
+          <h3>Beecology</h3>
+          <p class="subtitle">A redesign of a citizen science app focusing on improving the data collection experience</p>
+        </div>
+        <p class="tags">Product Design, Web App</p>
+      </div>
+    </a>
+
+    <a class="card" href="urban-detour.html">
+      <div class="thumb"><div class="thumb-inner scene" style="--scene: url('images/backgrounds/scene-urban-detour.webp');">
+        <img class="thumb-shot map-card" src="images/urban-detour/proposal-map-card.jpg" alt="Proposal map for signage and wayfinding in Nubian Square" width="1392" height="1041">
+      </div></div>
+      <div class="meta">
+        <div class="title">
+          <h3>The Urban Detour</h3>
+          <p class="subtitle">A proposal for the City of Boston using digital signage and wayfinding to draw visitors into Nubian Square</p>
+        </div>
+        <p class="tags">Service Design, City of Boston</p>
+      </div>
+    </a>
+
+    <a class="card" href="boston-green.html">
+      <div class="thumb"><div class="thumb-inner scene" style="--scene: url('images/backgrounds/scene-boston-green.webp');">
+        <img class="thumb-shot" src="images/boston-green/cover-boston-map.jpg" alt="A 3D map of a Boston neighborhood with its parks highlighted" width="2048" height="1206">
+      </div></div>
+      <div class="meta">
+        <div class="title">
+          <h3>Boston Green</h3>
+          <p class="subtitle">A participatory workshop uncovering why some Boston parks are close to residents but still hard to use</p>
+        </div>
+        <p class="tags">UX Research, Workshops</p>
+      </div>
+    </a>
+
+    <a class="card" href="allsafe.html">
+      <div class="thumb"><div class="thumb-inner scene" style="--scene: url('images/backgrounds/scene-allsafe.webp');">
+        <div class="device thumb-phone"><img src="images/allsafe/phone-home.jpg" alt="The AllSafe home screen on a phone, with Flashlight, Alarm, Compass and Call 911 buttons" width="922" height="2028"></div>
+      </div></div>
+      <div class="meta">
+        <div class="title">
+          <h3>AllSafe</h3>
+          <p class="subtitle">An all-in-one safety app that puts emergency tools and preparedness guides one tap away</p>
+        </div>
+        <p class="tags">Mobile App, Product Design</p>
+      </div>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+
+</body>
+</html>

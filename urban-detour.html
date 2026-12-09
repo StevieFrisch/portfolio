@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<title>The Urban Detour — Stevie Frisch</title>
+<meta name="description" content="A proposal for the City of Boston to bring visitors into Nubian Square with digital signage, smart parking, and bike wayfinding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body class="cs">
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="#">Resume</a>
+    <a href="#">Photography</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<!-- COVER: the full proposal map, on the shared screenshot background -->
+<div class="cs-cover shot scene" style="--scene: url('images/backgrounds/scene-urban-detour.webp');">
+  <img class="map-card" src="images/urban-detour/proposal-map-card.jpg" alt="Proposal map for signage, wayfinding, and amenities in Nubian Square, with bike paths, traffic routes, parking, and sign locations" width="1392" height="1041">
+</div>
+
+<div class="wrap cs-layout">
+
+  <aside class="cs-aside" aria-label="Case study sections">
+    <a class="cs-back" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <ul class="cs-index"></ul>
+  </aside>
+
+  <main>
+    <a class="cs-back cs-back-inline" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <h1 class="cs-title">The Urban Detour</h1>
+
+    <!-- ===== TL;DR ===== -->
+    <section class="cs-section" id="tldr" data-nav="TL;DR">
+      <p class="label">TL;DR</p>
+      <h2>Turning a pass-through into a destination</h2>
+      <p>With the City of Boston, I designed a proposal to bring more visitors into Nubian Square, a historic neighborhood many people pass through without stopping. It uses interactive digital signage, smart parking signs, and bike path wayfinding to point people to local businesses and landmarks.</p>
+
+      <div class="facts">
+        <div><p class="label">Focus</p><ul><li>Experience Design</li><li>Urban Interaction Design</li></ul></div>
+        <div><p class="label">Partner</p><ul><li>City of Boston</li><li>Head of Tourism, Sports &amp; Entertainment</li></ul></div>
+        <div><p class="label">Team</p><ul><li>Teammate Name</li><li>Teammate Name</li></ul></div>
+        <div><p class="label">Timeline</p><ul><li>MM/YYYY – MM/YYYY</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ===== PROBLEM ===== -->
+    <section class="cs-section" id="problem" data-nav="Problem">
+      <div class="callout">
+        <p class="label">The problem</p>
+        <p class="big">Nubian Square is rich in history and culture, but most visitors pass through without exploring.</p>
+        <p>How might we help visitors find, and stop for, the neighborhood’s businesses and landmarks?</p>
+      </div>
+
+      <div class="block">
+        <h3>Hard to see, hard to navigate</h3>
+        <p>Businesses struggle to attract foot traffic, and without clear wayfinding the neighborhood is hard to get around, whether you arrive by car, bus, or bike.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/urban-detour/traffic-and-bike-maps.png" alt="Two maps: rush hour traffic around Nubian Square with parking availability, and bike accessibility around the square" width="2048" height="1308" loading="lazy"></div>
+          <figcaption class="fig-caption">Mapping how people arrive: rush hour traffic and parking (left), and bike routes (right).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== RESEARCH ===== -->
+    <section class="cs-section" id="research" data-nav="Research">
+      <p class="label">Research</p>
+      <h2>Listening to the neighborhood</h2>
+      <p>We worked closely with the City’s Head of Tourism, Sports, and Entertainment, and refined the proposal with feedback from city officials, business owners, and residents. To ground it in real experiences, we talked with local businesses.</p>
+
+      <ol class="steps">
+        <li><p class="label">Cafe manager</p><blockquote>Foot traffic: how to turn people passing by into customers.</blockquote></li>
+        <li><p class="label">Boutique owner</p><blockquote>How small businesses shape the neighborhood’s identity.</blockquote></li>
+        <li><p class="label">Barbershop manager</p><blockquote>The struggles of launching a new business in Nubian Square.</blockquote></li>
+      </ol>
+
+      <div class="callout block">
+        <p class="title">Key Insight</p>
+        <p>Even “boosting tourism” means different things across a community. Some stakeholders wanted economic growth, others cultural preservation, and others better accessibility.</p>
+      </div>
+    </section>
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="cs-section" id="solution" data-nav="Solution">
+      <p class="label">The proposal</p>
+      <h2>Digital infrastructure that invites people in</h2>
+      <p>Using local businesses as anchors, I designed a technology-driven proposal to make the square easier to navigate and its businesses easier to find.</p>
+
+      <div class="block">
+        <h3>Interactive digital kiosks</h3>
+        <p>Kiosks at key spots like the bus terminal and bike paths point visitors to businesses, events, and cultural landmarks.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/urban-detour/events-kiosk.jpg" alt="A Nubian Square Events Bulletin kiosk design, shown next to an existing kiosk and mocked up on a city sidewalk" width="2048" height="1000" loading="lazy"></div>
+          <figcaption class="fig-caption">An events bulletin kiosk, next to an existing kiosk for reference and mocked up on site.</figcaption>
+        </figure>
+      </div>
+
+      <div class="block">
+        <h3>Smart parking signs</h3>
+        <p>IoT-enabled signs show real-time parking availability, cutting congestion and pointing drivers to nearby businesses on the way in.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/urban-detour/parking-sign.jpg" alt="A digital roadside sign mocked up on a Boston street, showing 8 spots available in Blair Lot and an ad for a nearby restaurant" width="1974" height="1100" loading="lazy"></div>
+          <figcaption class="fig-caption">A parking sign mocked up on Malcolm X Blvd.</figcaption>
+        </figure>
+        <figure class="full">
+          <div class="media natural"><img src="images/urban-detour/parking-flow-maps.png" alt="Two maps showing guided inflow and outflow routes for parking traffic in Nubian Square" width="2048" height="1308" loading="lazy"></div>
+          <figcaption class="fig-caption">Guiding parking traffic in (left) and back out (right).</figcaption>
+        </figure>
+      </div>
+
+      <div class="block">
+        <h3>Bike path wayfinding</h3>
+        <p>Markings along bike routes encourage cyclists to stop and explore instead of riding straight through.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/urban-detour/bike-path-markings.png" alt="A sidewalk mockup with Nubian Square path markers, next to a map of the proposed marked route from the SW Corridor" width="2048" height="779" loading="lazy"></div>
+          <figcaption class="fig-caption">Proposed path markings from the Southwest Corridor into the square.</figcaption>
+        </figure>
+      </div>
+
+      <div class="block">
+        <h3>Community spotlight boards</h3>
+        <p>Map boards highlight local businesses, events, and history, giving visitors a reason to stay and a deeper connection to the area.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/urban-detour/business-signage.jpg" alt="An existing illuminated city map sign next to the proposed Nubian Square local businesses sign" width="2048" height="1213" loading="lazy"></div>
+          <figcaption class="fig-caption">The local businesses board, modeled on Boston’s existing map signs.</figcaption>
+        </figure>
+        <div class="grid-2">
+          <figure><p class="label">Where the boards go</p><div class="media natural"><img src="images/urban-detour/map-board-locations.jpg" alt="A map of proposed board locations near parking and the T, and a board mocked up on a street corner" width="1712" height="1058" loading="lazy"></div></figure>
+          <figure><p class="label">What they show</p><div class="media natural"><img src="images/urban-detour/signage-and-business-maps.png" alt="A map of signage placements for car traffic, and the Nubian Square local businesses map with a QR code for events" width="2048" height="1308" loading="lazy"></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LEARNINGS ===== -->
+    <section class="cs-section" id="learnings" data-nav="Learnings">
+      <p class="label">Learnings</p>
+      <h2>Key Takeaways</h2>
+      <p>We presented the final proposal to the City of Boston’s Head of Tourism, Sports, and Entertainment, with a slide deck covering the implementation plan and its broader impact.</p>
+      <div class="takeaways">
+        <div><h3>One goal, many meanings</h3><p>A goal that seemed clear at the start meant different things to different people. Making something authentic and unobtrusive meant reworking ideas, questioning assumptions, and folding feedback in.</p></div>
+        <div><h3>Design for the people who live there</h3><p>The best ideas merged research, technology, and community needs into something that genuinely supports the people it’s built for, not just something that works.</p></div>
+      </div>
+      <p class="block"><a href="https://docs.google.com/presentation/d/1NhKw8gYuC0kALOEIisWW8SWOWbiAtBBiqYD68L7AaNA/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">View the presentation deck ↗</a></p>
+    </section>
+
+    <nav class="next" aria-label="Next case study">
+      <a href="boston-green.html">Boston Green
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="case-study.js"></script>
+</body>
+</html>

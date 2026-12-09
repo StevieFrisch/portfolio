@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<title>AllSafe — Stevie Frisch</title>
+<meta name="description" content="An all-in-one safety app that puts emergency tools and location-based safety guides one tap away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body class="cs">
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="#">Resume</a>
+    <a href="#">Photography</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<!-- COVER: phone mockup, full-bleed -->
+<div class="cs-cover shot scene" style="--scene: url('images/backgrounds/scene-allsafe.webp');">
+  <img src="images/allsafe/cover-phone.jpg" alt="The AllSafe home screen on a phone lying on a stone surface" width="1428" height="1014">
+</div>
+
+<div class="wrap cs-layout">
+
+  <aside class="cs-aside" aria-label="Case study sections">
+    <a class="cs-back" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <ul class="cs-index"></ul>
+  </aside>
+
+  <main>
+    <a class="cs-back cs-back-inline" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <h1 class="cs-title">AllSafe</h1>
+
+    <!-- ===== TL;DR ===== -->
+    <section class="cs-section" id="tldr" data-nav="TL;DR">
+      <p class="label">TL;DR</p>
+      <h2>Every safety tool you need, in one tap</h2>
+      <p>AllSafe is a safety app I designed that combines emergency tools like a flashlight, whistle, and emergency dialer with location-based safety guides, so people can act fast in an emergency and prepare before one.</p>
+
+      <div class="facts">
+        <div><p class="label">Role</p><ul><li>Product Designer</li></ul></div>
+        <div><p class="label">Project</p><ul><li>Self-initiated</li></ul></div>
+        <div><p class="label">Timeline</p><ul><li>MM/YYYY – MM/YYYY</li></ul></div>
+        <div><p class="label">Tools</p><ul><li>Figma</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ===== PROBLEM ===== -->
+    <section class="cs-section" id="problem" data-nav="Problem">
+      <div class="callout">
+        <p class="label">The problem</p>
+        <p class="big">Safety apps each do one thing. In an emergency, nobody has time to switch between them.</p>
+        <p>How might we put emergency tools and safety know-how in one place that still works under stress?</p>
+      </div>
+
+      <div class="block">
+        <h3>A gap in existing apps</h3>
+        <p>Citizen tracks real-time crime, and Apple’s Check In confirms you got somewhere safely, but no single app pairs immediate response tools with resources to help you prepare.</p>
+      </div>
+    </section>
+
+    <!-- ===== RESEARCH ===== -->
+    <section class="cs-section" id="research" data-nav="Research">
+      <p class="label">Research</p>
+      <h2>What people want from a safety app</h2>
+      <p>I interviewed young adults, parents, and elderly people about their safety concerns. They wanted an app that works in the moment and helps them get ready ahead of time. That set three design values.</p>
+
+      <ol class="steps">
+        <li><p class="label">Intuitive</p><blockquote>Usable without thinking, even in a moment of panic.</blockquote></li>
+        <li><p class="label">Reliable</p><blockquote>Critical information available offline, every time.</blockquote></li>
+        <li><p class="label">Accessible</p><blockquote>Large, high-contrast controls anyone can use.</blockquote></li>
+      </ol>
+    </section>
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="cs-section" id="solution" data-nav="Solution">
+      <p class="label">The solution</p>
+      <h2>Designed for high-stress moments</h2>
+      <p>Everything is organized to keep cognitive load low: quick-access tools up front and simple navigation, so people find what they need immediately.</p>
+
+      <div class="block">
+        <h3>One-tap emergency tools</h3>
+        <p>Large, high-contrast buttons open the flashlight, alarm, compass, and 911 dialer in one tap, and search surfaces guides as you type.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/allsafe/home-and-search.png" alt="Two AllSafe screens: the home screen with Flashlight, Alarm, Compass, and Call 911 buttons, and search suggestions such as How to perform CPR" width="2048" height="1308" loading="lazy"></div>
+          <figcaption class="fig-caption">The home screen (left) and search suggestions (right).</figcaption>
+        </figure>
+      </div>
+
+      <div class="block">
+        <h3>Safety guides for where you are</h3>
+        <p>Location-based guides cover first aid, fire safety, and disaster preparedness, with step-by-step instructions and illustrations. Custom profiles tailor the content, and offline access keeps it available without a connection.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/allsafe/safety-guides.png" alt="Two AllSafe screens: a list of CPR and choking guides, and step-by-step instructions for performing CPR with an illustration" width="2048" height="1308" loading="lazy"></div>
+          <figcaption class="fig-caption">Browsing guides (left) and a step-by-step CPR guide (right).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== TESTING ===== -->
+    <section class="cs-section" id="testing" data-nav="Testing">
+      <p class="label">Testing</p>
+      <h2>What users told me</h2>
+      <p>A small group tested the prototype for intuitiveness, efficiency, and reliability. They liked the all-in-one approach and found the emergency tools easy to reach. Their suggestions shaped the next iteration:</p>
+      <ol class="steps">
+        <li><p class="label">Share guides</p><blockquote>Preparedness is communal: send guides to friends and family.</blockquote></li>
+        <li><p class="label">Custom alerts</p><blockquote>Notifications for the scenarios each person worries about.</blockquote></li>
+        <li><p class="label">Adjustable UI</p><blockquote>Settings to improve readability and accessibility.</blockquote></li>
+      </ol>
+    </section>
+
+    <!-- ===== LEARNINGS ===== -->
+    <section class="cs-section" id="learnings" data-nav="Learnings">
+      <p class="label">Learnings</p>
+      <h2>Where AllSafe could go</h2>
+      <p>Fully built, AllSafe could add real-time safety alerts, interactive CPR and self-defense tutorials, multilingual support, and smartwatch integration, and partner with local governments and safety groups to reach more people.</p>
+      <div class="takeaways">
+        <div><h3>Design for the worst moment</h3><p>Designing for panic pushed me to cut everything nonessential and make the most important actions the biggest and fastest.</p></div>
+        <div><h3>Usability, accessibility, function</h3><p>Though AllSafe is a prototype, it strengthened how I balance all three when designing for real-world impact.</p></div>
+      </div>
+      <p class="block"><a href="https://www.figma.com/proto/QH8KHTwEkN0Cn20QVDgYRe/AllSafe-HiFi-Proto?node-id=39-63&amp;p=f&amp;t=T7Ksi2Ht2F4B1NWJ-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=39%3A63" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">Try the Figma prototype ↗</a></p>
+    </section>
+
+    <nav class="next" aria-label="Next case study">
+      <a href="beecology.html">Beecology
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="case-study.js"></script>
+</body>
+</html>

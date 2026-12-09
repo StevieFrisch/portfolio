@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<title>Boston Green — Stevie Frisch</title>
+<meta name="description" content="A participatory workshop for uncovering why some Boston parks are close to residents but still hard to use, and a plan to scale it citywide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body class="cs">
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="#">Resume</a>
+    <a href="#">Photography</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<!-- COVER: full-bleed 3D map of Boston parks -->
+<div class="cs-cover shot scene" style="--scene: url('images/backgrounds/scene-boston-green.webp');">
+  <img src="images/boston-green/cover-boston-map.jpg" alt="A 3D map of a Boston neighborhood with its parks and green spaces highlighted" width="2048" height="1206">
+</div>
+
+<div class="wrap cs-layout">
+
+  <aside class="cs-aside" aria-label="Case study sections">
+    <a class="cs-back" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <ul class="cs-index"></ul>
+  </aside>
+
+  <main>
+    <a class="cs-back cs-back-inline" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      Back
+    </a>
+    <h1 class="cs-title">Boston Green</h1>
+
+    <!-- ===== TL;DR ===== -->
+    <section class="cs-section" id="tldr" data-nav="TL;DR">
+      <p class="label">TL;DR</p>
+      <h2>Why a park nearby isn’t always a park you can use</h2>
+      <p>I helped design and run a participatory workshop that uncovered the real barriers to Boston’s parks, from safety and transit to missing amenities, and proposed scaling it into a citywide program that turns community input into park-by-park recommendations.</p>
+
+      <div class="facts">
+        <div><p class="label">Focus</p><ul><li>UX Research</li><li>Workshop Design</li></ul></div>
+        <div><p class="label">Team</p><ul><li>Teammate Name</li><li>Teammate Name</li><li>Teammate Name</li></ul></div>
+        <div><p class="label">Timeline</p><ul><li>MM/YYYY – MM/YYYY</li></ul></div>
+        <div><p class="label">Methods</p><ul><li>Stakeholder mapping</li><li>Personas</li><li>Workshop facilitation</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ===== PROBLEM ===== -->
+    <section class="cs-section" id="problem" data-nav="Problem">
+      <div class="callout">
+        <p class="label">The problem</p>
+        <p class="big">Every Bostonian lives within a 10-minute walk of a park, but that doesn’t make every park accessible.</p>
+        <p>How might we build a research protocol that sparks real conversations and produces actionable recommendations for fairer, better parks?</p>
+      </div>
+
+      <div class="block">
+        <h3>Close, but not usable</h3>
+        <p>Many parks go underused because of poor infrastructure, little transit access, safety concerns, and few amenities. Some neighborhoods get vibrant, well-kept green spaces; others get underfunded, hard-to-reach ones.</p>
+      </div>
+    </section>
+
+    <!-- ===== RESEARCH ===== -->
+    <section class="cs-section" id="research" data-nav="Research">
+      <p class="label">Research</p>
+      <h2>Mapping who parks are for</h2>
+      <p>We started by mapping everyone affected by park access, from residents and parents to tourists and athletes, then researched how parks are distributed, funded, and equipped.</p>
+      <figure class="full">
+        <div class="media natural"><img src="images/boston-green/stakeholder-map.png" alt="Stakeholder map for green space equality in Boston: core, direct, and indirect rings split into geographical, socio-economical, and infrastructural groups" width="1420" height="1418" loading="lazy"></div>
+        <figcaption class="fig-caption">Stakeholder map: core, direct, and indirect groups across geography, socio-economics, and infrastructure.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== WORKSHOP ===== -->
+    <section class="cs-section" id="workshop" data-nav="Workshop">
+      <p class="label">The workshop</p>
+      <h2>Seeing parks through someone else’s eyes</h2>
+      <p>Each participant played a persona and evaluated real parks from that person’s point of view, revealing how different communities experience the same green spaces.</p>
+
+      <div class="block split">
+        <div>
+          <h3>1. Personas</h3>
+          <p>Each persona came with a home address, job, schedule, and way of getting around, plus prompts to research their “local” park.</p>
+        </div>
+        <div class="media natural"><img src="images/boston-green/persona.png" alt="A workshop persona card: Mark, 29, a freelance graphic designer in Allston who bikes, with research prompts about his local park" width="1082" height="1410" loading="lazy"></div>
+      </div>
+
+      <div class="block">
+        <h3>2. Four-quadrant analysis</h3>
+        <p>Groups placed parks on shared axes for safety and accessibility, alongside custom criteria based on their persona’s priorities.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/boston-green/four-quadrant.png" alt="Sticky notes of Boston parks placed on a chart from unsafe to safe and inaccessible to accessible" width="1600" height="1180" loading="lazy"></div>
+          <figcaption class="fig-caption">A digitized version of the four-quadrant activity from our workshop.</figcaption>
+        </figure>
+      </div>
+
+      <div class="block">
+        <h3>3. Amenity tier list</h3>
+        <p>Participants ranked park amenities by what their persona needed, sparking discussion about what truly matters in green space design.</p>
+        <figure class="full">
+          <div class="media natural"><img src="images/boston-green/tier-list.jpg" alt="A workshop table with a tier list ranking park amenities as very, somewhat, or not important, surrounded by persona sheets" width="1600" height="1431" loading="lazy"></div>
+          <figcaption class="fig-caption">One group’s finished tier list.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== FINDINGS ===== -->
+    <section class="cs-section" id="findings" data-nav="Findings">
+      <p class="label">Findings</p>
+      <h2>Proximity alone isn’t access</h2>
+      <div class="takeaways">
+        <div><h3>Access depends on where you live</h3><p>Back Bay parks were close but felt less safe to some because of crowds and density. In Dorchester, reaching a quality park often meant owning a car.</p></div>
+        <div><h3>The basics matter most</h3><p>Restrooms, seating, and signage ranked as priorities for every group, while dog parks and sports fields depended on the person.</p></div>
+      </div>
+      <div class="callout block">
+        <p class="title">Key Insight</p>
+        <p>Accessibility is shaped by safety, transit, infrastructure, and amenities, not just distance.</p>
+      </div>
+    </section>
+
+    <!-- ===== PROPOSAL ===== -->
+    <section class="cs-section" id="proposal" data-nav="Proposal">
+      <p class="label">The proposal</p>
+      <h2>Scale the workshop citywide</h2>
+      <p>Host workshops in neighborhoods across Boston, each producing standardized visuals of a park’s barriers and possible improvements. Planners and community groups would get recommendations grounded in residents’ experience, not top-down assumptions.</p>
+      <figure class="full">
+        <div class="media natural"><img src="images/boston-green/deliverable-example.jpg" alt="A sample City Green Space Improvement Study for Malcolm X Park in Roxbury, with an annotated park map, findings charts, and synthesis" width="2048" height="1326" loading="lazy"></div>
+        <figcaption class="fig-caption">An example of what a workshop deliverable to the City of Boston could look like.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== LEARNINGS ===== -->
+    <section class="cs-section" id="learnings" data-nav="Learnings">
+      <p class="label">Learnings</p>
+      <h2>Key Takeaways</h2>
+      <div class="takeaways">
+        <div><h3>Structure versus openness</h3><p>This was my first time designing and facilitating a workshop. Too much structure limits insight; too little loses focus. I learned to guide conversations without over-directing them.</p></div>
+        <div><h3>Plan for synthesis</h3><p>Feedback was often qualitative and subjective. Next time I’d record sessions and use standard data collection forms to make synthesis more consistent.</p></div>
+      </div>
+      <p class="block"><a href="https://docs.google.com/document/d/1vc9i9kxS1Gk1RcX7loGZiSvQTh7oOFFfFUKzLppJC2Q/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">Read the research protocol ↗</a></p>
+    </section>
+
+    <nav class="next" aria-label="Next case study">
+      <a href="allsafe.html">AllSafe
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="case-study.js"></script>
+</body>
+</html>
