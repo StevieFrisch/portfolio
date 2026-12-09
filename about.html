@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<title>About — Stevie Frisch</title>
+<meta name="description" content="About Stevie Frisch, a product designer in Boston, MA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Stand-ins for Reckless (serif) and Graphik (sans), which are paid fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ---------- Simple pages (Resume, About) ---------- */
+  main.wrap { padding-bottom: 136px; }
+  .page-hero { padding: 67px 0 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .page-hero h1 { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 68px; letter-spacing: -0.04em; color: var(--ink); }
+  .page-hero p { margin-top: 12px; font-size: 18px; line-height: 28px; color: var(--muted); max-width: 560px; }
+  .label { font-size: 12px; line-height: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; transition: background .2s;
+  }
+  .btn:hover { background: #3a2f24; }
+  .btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(79,64,50,.3); }
+  .btn.ghost:hover { background: var(--surface); }
+  @media (max-width: 809.98px) {
+    main.wrap { padding-top: calc(96px + var(--safe-top)); padding-bottom: 96px; }
+    .page-hero { padding: 0 0 40px; }
+    .page-hero h1 { font-size: 44px; line-height: 48px; }
+    .page-hero p { font-size: 16px; line-height: 26px; }
+  }
+
+  .about { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--placeholder); overflow: hidden; position: sticky; top: 32px; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 40px; letter-spacing: -0.02em; color: var(--ink); margin: 48px 0 16px; }
+  .about-text h2:first-child { margin-top: 0; }
+  .about-text p { font-size: 18px; line-height: 30px; color: var(--ink); }
+  .about-text p + p { margin-top: 18px; }
+  .about-text .lede { font-family: var(--serif); font-size: 26px; line-height: 36px; letter-spacing: -0.01em; }
+  .facts-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(79,64,50,.14); }
+  .facts-row p:last-child { margin-top: 6px; font-size: 16px; line-height: 24px; }
+  .cta { margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 1199.98px) { .about { gap: 48px; } }
+  @media (max-width: 809.98px) {
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .portrait { position: static; max-width: 420px; }
+    .about-text .lede { font-size: 22px; line-height: 32px; }
+    .about-text p { font-size: 16px; line-height: 27px; }
+    .about-text h2 { font-size: 26px; line-height: 34px; margin-top: 40px; }
+    .facts-row { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="#">Photography</a>
+    <a href="about.html" aria-current="page">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-hero">
+    <div><h1>About</h1></div>
+  </div>
+
+  <div class="about">
+    <div class="portrait">
+      <div class="ph" style="height:100%">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="12" r="5"/><path d="M6 27c1.6-5 5.5-8 10-8s8.4 3 10 8"/></svg>
+        Portrait photo
+      </div>
+    </div>
+
+    <div class="about-text">
+      <p class="lede">I’m Stevie, a product designer in Boston who likes building things that bring people and places closer together.</p>
+      <p>I studied computer engineering at WPI, with a minor in business, and went on to earn a Master of Science in Experience Design at Northeastern University. Along the way I spent time in Zürich as a UX researcher, interviewing 250 students to help a university grow its study abroad enrollment.</p>
+      <p>Since then I’ve worked across research, product and code: redesigning a citizen science app used by pollinator researchers, proposing wayfinding for Nubian Square to the City of Boston, rebuilding the web platform for a rally school, and leading brand and digital experience for a disc golf company. Having an engineering background means I design with how things get built in mind, and I can usually prototype the idea myself.</p>
+
+      <h2>Outside of design</h2>
+      <p>I’m a photographer and co-founded Lune Media, a small photography business, in Worcester. I’m also an FAA Part 107 certified drone pilot, and you can usually find me on a disc golf course.</p>
+
+      <div class="facts-row">
+        <div><p class="label">Based in</p><p>Boston, MA</p></div>
+        <div><p class="label">Studied</p><p>Experience Design, Northeastern<br>Computer Engineering, WPI</p></div>
+        <div><p class="label">Focus</p><p>Product design, UX research, prototyping</p></div>
+      </div>
+
+      <div class="cta">
+        <a class="btn" href="mailto:hello@sfrisch.design">Say hello</a>
+        <a class="btn ghost" href="resume.html">View resume</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+
+</body>
+</html>

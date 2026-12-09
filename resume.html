@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFC">
+<title>Resume — Stevie Frisch</title>
+<meta name="description" content="Resume of Stevie Frisch, a product designer in Boston, MA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Stand-ins for Reckless (serif) and Graphik (sans), which are paid fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ---------- Simple pages (Resume, About) ---------- */
+  main.wrap { padding-bottom: 136px; }
+  .page-hero { padding: 67px 0 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .page-hero h1 { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 68px; letter-spacing: -0.04em; color: var(--ink); }
+  .page-hero p { margin-top: 12px; font-size: 18px; line-height: 28px; color: var(--muted); max-width: 560px; }
+  .label { font-size: 12px; line-height: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; transition: background .2s;
+  }
+  .btn:hover { background: #3a2f24; }
+  .btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(79,64,50,.3); }
+  .btn.ghost:hover { background: var(--surface); }
+  @media (max-width: 809.98px) {
+    main.wrap { padding-top: calc(96px + var(--safe-top)); padding-bottom: 96px; }
+    .page-hero { padding: 0 0 40px; }
+    .page-hero h1 { font-size: 44px; line-height: 48px; }
+    .page-hero p { font-size: 16px; line-height: 26px; }
+  }
+
+  .rs { display: grid; grid-template-columns: 220px 1fr; gap: 24px 64px; padding: 48px 0; border-top: 1px solid rgba(79,64,50,.14); }
+  .rs > h2 { font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); padding-top: 4px; }
+  .rs-list { display: flex; flex-direction: column; gap: 40px; }
+  .rs-edu { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; flex-wrap: wrap; }
+  .item h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 30px; letter-spacing: -0.02em; color: var(--ink); }
+  .item .where { font-size: 14px; line-height: 22px; color: var(--muted); white-space: nowrap; }
+  .item .role { margin-top: 4px; font-size: 15px; line-height: 22px; font-weight: 500; color: #8a6a3a; }
+  .item ul { margin-top: 12px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .item li { font-size: 16px; line-height: 26px; color: var(--ink); }
+  .item li::marker { color: var(--muted); }
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 32px; }
+  .skills dt { font-size: 15px; line-height: 26px; font-weight: 500; color: var(--ink); }
+  .skills dd { font-size: 16px; line-height: 26px; color: var(--ink); }
+  @media (max-width: 1199.98px) { .rs { grid-template-columns: 1fr; } }
+  @media (max-width: 809.98px) {
+    .rs { padding: 36px 0; }
+    .rs-edu { grid-template-columns: 1fr; }
+    .item h3 { font-size: 21px; line-height: 28px; }
+    .item .where { white-space: normal; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html">Stevie Frisch</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 0 0 12M0 0l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav" id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="resume.html" aria-current="page">Resume</a>
+    <a href="#">Photography</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-hero">
+    <div>
+      <h1>Resume</h1>
+      <p>Product designer with a background in computer engineering, based in Boston.</p>
+    </div>
+    <a class="btn ghost" href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">View LinkedIn</a>
+  </div>
+
+  <section class="rs" aria-labelledby="exp"><h2 id="exp">Experience</h2><div class="rs-list">
+    <article class="item">
+      <div class="item-head"><h3>Dead Last Disc Golf Club</h3><span class="where">Boston, MA</span></div>
+      <div class="item-head"><p class="role">Brand &amp; Digital Experience Design Lead</p><span class="where">Feb 2026 – Present</span></div>
+      <ul>
+        <li>Redesigned the e-commerce experience and upgraded the platform, increasing sales by 40%</li>
+        <li>Lead digital campaigns and site experience improvements that grew web traffic by 3,500%</li>
+        <li>Partner directly with the CEO to set brand, digital and product roadmaps, including a new disc golf bag</li>
+      </ul>
+    </article>
+    <article class="item">
+      <div class="item-head"><h3>Lune Media</h3><span class="where">Worcester, MA</span></div>
+      <div class="item-head"><p class="role">Co-Founder, Strategic Director, Photographer</p><span class="where">Feb 2024 – Mar 2026</span></div>
+      <ul>
+        <li>Co-founded and managed a photography business, shooting, editing and delivering 500+ photos for 45+ students</li>
+        <li>Built and maintained a website to facilitate booking services and enhance brand presence</li>
+      </ul>
+    </article>
+    <article class="item">
+      <div class="item-head"><h3>Team O’Neil Rally School</h3><span class="where">Dalton, NH</span></div>
+      <div class="item-head"><p class="role">Full Stack Developer Lead</p><span class="where">Aug 2025 – Dec 2025</span></div>
+      <ul>
+        <li>Evaluated booking platforms through vendor meetings, assessing fit against company needs</li>
+        <li>Led migration of the company website to a modern platform aligned with current web standards</li>
+        <li>Designed a full web application covering student management, instructor tools and customer portals</li>
+      </ul>
+    </article>
+    <article class="item">
+      <div class="item-head"><h3>Eastern Switzerland University of Applied Sciences</h3><span class="where">Zürich, Switzerland</span></div>
+      <div class="item-head"><p class="role">UX Researcher</p><span class="where">Aug 2022 – Oct 2022</span></div>
+      <ul>
+        <li>Conducted surveys and interviews with 250 students to boost study abroad enrollment</li>
+        <li>Analyzed data using Qualtrics and Excel to produce measurable and inclusive suggestions</li>
+        <li>Presented actionable recommendations to the Head of the International Office</li>
+      </ul>
+    </article>
+  </div></section>
+
+  <section class="rs" aria-labelledby="proj"><h2 id="proj">Projects</h2><div class="rs-list">
+    <article class="item">
+      <div class="item-head"><h3>Disc Golf Bag Design</h3><span class="where">Dead Last Disc Golf Club</span></div>
+      <div class="item-head"><p class="role">Product design</p><span class="where">2026 – Present</span></div>
+      <ul>
+        <li>Conducting user studies with disc golfers to identify pain points in carrying, organization and on-course access</li>
+        <li>Translating research findings into a digital prototype, built to inform a future production run</li>
+      </ul>
+    </article>
+    <article class="item">
+      <div class="item-head"><h3><a href="urban-detour.html">Community-Driven Urban Improvement Proposal</a></h3><span class="where">Northeastern University</span></div>
+      <div class="item-head"><p class="role">Service design</p><span class="where">2024</span></div>
+      <ul>
+        <li>Collaborated with, consulted and presented to the Director of Tourism for the City of Boston</li>
+        <li>Proposed IoT-based digital signage to improve parking availability and navigation for visitors</li>
+      </ul>
+    </article>
+  </div></section>
+
+  <section class="rs" aria-labelledby="edu"><h2 id="edu">Education</h2><div class="rs-edu">
+    <article class="item">
+      <div class="item-head"><h3>Master of Science in Experience Design</h3><span class="where">2024 – 2026</span></div>
+      <div class="item-head"><p class="role">Northeastern University</p><span class="where"></span></div>
+      <ul>
+        <li>Graduate Improvement Committee</li>
+        <li>Dean’s List, High Honors</li>
+      </ul>
+    </article>
+    <article class="item">
+      <div class="item-head"><h3>Bachelor of Science in Computer Engineering</h3><span class="where">2020 – 2024</span></div>
+      <div class="item-head"><p class="role">Worcester Polytechnic Institute</p><span class="where"></span></div>
+      <ul>
+        <li>Minor in Business</li>
+        <li>Dean’s List, High Honors</li>
+      </ul>
+    </article>
+  </div></section>
+
+  <section class="rs" aria-labelledby="skills"><h2 id="skills">Skills</h2>
+    <dl class="skills">
+      <dt>Design &amp; research tools</dt><dd>Figma, Miro, Qualtrics, Canva, Unity, Fusion 360, SolidWorks</dd>
+      <dt>Methods</dt><dd>User research, surveys, interviews, user studies, prototyping, data analysis</dd>
+      <dt>Media &amp; office</dt><dd>Adobe Lightroom, Photoshop, Illustrator, Acrobat and Premiere Pro; Final Cut Pro; Audacity; Microsoft Excel, Word and PowerPoint</dd>
+      <dt>Programming</dt><dd>Java, C, C++, JavaScript, HTML, CSS, Python, Swift</dd>
+      <dt>Additional</dt><dd>Photography, cinematography, embedded systems, FAA Part 107 drone certified, SolidWorks Student Certificate</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <h2>Designing tools that bring people and places closer together.</h2>
+    <div class="footer-links">
+    <div class="col">
+      <p>Navigation</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="#">Photography</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p>Let’s chat</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+
+</body>
+</html>
