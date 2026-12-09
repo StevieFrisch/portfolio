@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#FFFEFC">
 <title>Resume — Stevie Frisch</title>
 <meta name="description" content="Resume of Stevie Frisch, a product designer in Boston, MA.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Stand-ins for Reckless (serif) and Graphik (sans), which are paid fonts -->
@@ -25,6 +28,10 @@
   .btn:hover { background: #3a2f24; }
   .btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(79,64,50,.3); }
   .btn.ghost:hover { background: var(--surface); }
+  .btn svg { width: 12px; height: 12px; flex: none; }
+  .hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-actions .btn { justify-content: center; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 809.98px) {
     main.wrap { padding-top: calc(96px + var(--safe-top)); padding-bottom: 96px; }
     .page-hero { padding: 0 0 40px; }
@@ -37,6 +44,21 @@
   .rs-list { display: flex; flex-direction: column; gap: 40px; }
   .rs-edu { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; flex-wrap: wrap; }
+  .item { display: grid; grid-template-columns: 144px 1fr; column-gap: 32px; align-items: start; }
+  /* every logo is the same square, about a title line plus one bullet tall, lined up with the top of the entry */
+  .item-body { display: contents; }
+  .item .logo { grid-row: 1 / span 3; align-self: start; }
+  .item-body > * { grid-column: 2; }
+  .logo {
+    width: 144px; height: 144px; border-radius: 24px; overflow: hidden; display: grid; place-items: center;
+    background: #fff; box-shadow: inset 0 0 0 1px rgba(79,64,50,.14); padding: 20px;
+  }
+  .logo { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }   /* a fixed cell so tall logos shrink instead of overflowing */
+  .logo img { width: 100%; height: 100%; object-fit: contain; }
+  .logo.fill { padding: 0; }
+  .logo.wide { padding: 8px; }   /* wide wordmarks get more room */
+  .logo.fill img { object-fit: cover; }
+  .logo.initials { background: var(--surface); font: 600 15px/1 var(--sans); letter-spacing: .04em; color: var(--ink); }
   .item h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 30px; letter-spacing: -0.02em; color: var(--ink); }
   .item .where { font-size: 14px; line-height: 22px; color: var(--muted); white-space: nowrap; }
   .item .role { margin-top: 4px; font-size: 15px; line-height: 22px; font-weight: 500; color: #8a6a3a; }
@@ -49,6 +71,10 @@
   @media (max-width: 1199.98px) { .rs { grid-template-columns: 1fr; } }
   @media (max-width: 809.98px) {
     .rs { padding: 36px 0; }
+    .item { grid-template-columns: 72px 1fr; column-gap: 16px; }
+    .logo { width: 72px; height: 72px; border-radius: 14px; padding: 10px; }
+    .logo.wide { padding: 4px; }
+    .logo.initials { font-size: 13px; }
     .rs-edu { grid-template-columns: 1fr; }
     .item h3 { font-size: 21px; line-height: 28px; }
     .item .where { white-space: normal; }
@@ -70,7 +96,7 @@
   <nav class="nav" id="site-nav">
     <a href="index.html">Home</a>
     <a href="resume.html" aria-current="page">Resume</a>
-    <a href="#">Photography</a>
+    <a href="https://steviefrisch.mypixieset.com/" target="_blank" rel="noopener">Photography</a>
     <a href="about.html">About</a>
   </nav>
 </header>
@@ -79,13 +105,19 @@
   <div class="page-hero">
     <div>
       <h1>Resume</h1>
-      <p>Product designer with a background in computer engineering, based in Boston.</p>
     </div>
-    <a class="btn ghost" href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">View LinkedIn</a>
+    <div class="hero-actions">
+      <a class="btn" href="files/stevie-frisch-resume.pdf" target="_blank" rel="noopener">Printable resume
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sr-only">(PDF, opens in a new tab)</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">View LinkedIn</a>
+    </div>
   </div>
 
   <section class="rs" aria-labelledby="exp"><h2 id="exp">Experience</h2><div class="rs-list">
     <article class="item">
+      <div class="logo fill"><img src="images/logos/dead-last.png" alt="Dead Last Disc Golf Club logo" loading="lazy"></div>
+      <div class="item-body">
       <div class="item-head"><h3>Dead Last Disc Golf Club</h3><span class="where">Boston, MA</span></div>
       <div class="item-head"><p class="role">Brand &amp; Digital Experience Design Lead</p><span class="where">Feb 2026 – Present</span></div>
       <ul>
@@ -93,16 +125,22 @@
         <li>Lead digital campaigns and site experience improvements that grew web traffic by 3,500%</li>
         <li>Partner directly with the CEO to set brand, digital and product roadmaps, including a new disc golf bag</li>
       </ul>
+      </div>
     </article>
     <article class="item">
+      <div class="logo fill"><img src="images/logos/lune-media.png" alt="Lune Media logo" loading="lazy"></div>
+      <div class="item-body">
       <div class="item-head"><h3>Lune Media</h3><span class="where">Worcester, MA</span></div>
       <div class="item-head"><p class="role">Co-Founder, Strategic Director, Photographer</p><span class="where">Feb 2024 – Mar 2026</span></div>
       <ul>
         <li>Co-founded and managed a photography business, shooting, editing and delivering 500+ photos for 45+ students</li>
         <li>Built and maintained a website to facilitate booking services and enhance brand presence</li>
       </ul>
+      </div>
     </article>
     <article class="item">
+      <div class="logo wide"><img src="images/logos/team-oneil.png" alt="Team O’Neil Rally School logo" loading="lazy"></div>
+      <div class="item-body">
       <div class="item-head"><h3>Team O’Neil Rally School</h3><span class="where">Dalton, NH</span></div>
       <div class="item-head"><p class="role">Full Stack Developer Lead</p><span class="where">Aug 2025 – Dec 2025</span></div>
       <ul>
@@ -110,8 +148,11 @@
         <li>Led migration of the company website to a modern platform aligned with current web standards</li>
         <li>Designed a full web application covering student management, instructor tools and customer portals</li>
       </ul>
+      </div>
     </article>
     <article class="item">
+      <div class="logo"><img src="images/logos/ost.png" alt="OST Eastern Switzerland University of Applied Sciences logo" loading="lazy"></div>
+      <div class="item-body">
       <div class="item-head"><h3>Eastern Switzerland University of Applied Sciences</h3><span class="where">Zürich, Switzerland</span></div>
       <div class="item-head"><p class="role">UX Researcher</p><span class="where">Aug 2022 – Oct 2022</span></div>
       <ul>
@@ -119,44 +160,58 @@
         <li>Analyzed data using Qualtrics and Excel to produce measurable and inclusive suggestions</li>
         <li>Presented actionable recommendations to the Head of the International Office</li>
       </ul>
+      </div>
     </article>
   </div></section>
 
   <section class="rs" aria-labelledby="proj"><h2 id="proj">Projects</h2><div class="rs-list">
     <article class="item">
+      <div class="logo fill"><img src="images/logos/dead-last.png" alt="Dead Last Disc Golf Club logo" loading="lazy"></div>
+      <div class="item-body">
       <div class="item-head"><h3>Disc Golf Bag Design</h3><span class="where">Dead Last Disc Golf Club</span></div>
       <div class="item-head"><p class="role">Product design</p><span class="where">2026 – Present</span></div>
       <ul>
         <li>Conducting user studies with disc golfers to identify pain points in carrying, organization and on-course access</li>
         <li>Translating research findings into a digital prototype, built to inform a future production run</li>
       </ul>
+      </div>
     </article>
     <article class="item">
+      <div class="logo fill"><img src="images/logos/city-of-boston.png" alt="City of Boston logo" loading="lazy"></div>
+      <div class="item-body">
       <div class="item-head"><h3><a href="urban-detour.html">Community-Driven Urban Improvement Proposal</a></h3><span class="where">Northeastern University</span></div>
       <div class="item-head"><p class="role">Service design</p><span class="where">2024</span></div>
       <ul>
         <li>Collaborated with, consulted and presented to the Director of Tourism for the City of Boston</li>
         <li>Proposed IoT-based digital signage to improve parking availability and navigation for visitors</li>
       </ul>
+      </div>
     </article>
   </div></section>
 
   <section class="rs" aria-labelledby="edu"><h2 id="edu">Education</h2><div class="rs-edu">
     <article class="item">
+      <div class="logo"><img src="images/logos/northeastern.png" alt="Northeastern University logo" loading="lazy"></div>
+      <div class="item-body">
       <div class="item-head"><h3>Master of Science in Experience Design</h3><span class="where">2024 – 2026</span></div>
       <div class="item-head"><p class="role">Northeastern University</p><span class="where"></span></div>
       <ul>
         <li>Graduate Improvement Committee</li>
+        <li>Teaching Assistant, Visualization Technologies</li>
         <li>Dean’s List, High Honors</li>
       </ul>
+      </div>
     </article>
     <article class="item">
-      <div class="item-head"><h3>Bachelor of Science in Computer Engineering</h3><span class="where">2020 – 2024</span></div>
+      <div class="logo"><img src="images/logos/wpi.png" alt="Worcester Polytechnic Institute logo" loading="lazy"></div>
+      <div class="item-body">
+      <div class="item-head"><h3>Bachelor of Science in Computer Science</h3><span class="where">2020 – 2024</span></div>
       <div class="item-head"><p class="role">Worcester Polytechnic Institute</p><span class="where"></span></div>
       <ul>
         <li>Minor in Business</li>
         <li>Dean’s List, High Honors</li>
       </ul>
+      </div>
     </article>
   </div></section>
 
@@ -180,7 +235,7 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
-        <li><a href="#">Photography</a></li>
+        <li><a href="https://steviefrisch.mypixieset.com/" target="_blank" rel="noopener">Photography</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </div>
@@ -188,7 +243,7 @@
       <p>Let’s chat</p>
       <ul>
         <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+        <li><a href="mailto:steviefrisch@gmail.com">Email</a></li>
       </ul>
       <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
     </div>

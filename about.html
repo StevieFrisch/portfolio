@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#FFFEFC">
 <title>About — Stevie Frisch</title>
 <meta name="description" content="About Stevie Frisch, a product designer in Boston, MA.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Stand-ins for Reckless (serif) and Graphik (sans), which are paid fonts -->
@@ -40,8 +43,6 @@
   .about-text p { font-size: 18px; line-height: 30px; color: var(--ink); }
   .about-text p + p { margin-top: 18px; }
   .about-text .lede { font-family: var(--serif); font-size: 26px; line-height: 36px; letter-spacing: -0.01em; }
-  .facts-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(79,64,50,.14); }
-  .facts-row p:last-child { margin-top: 6px; font-size: 16px; line-height: 24px; }
   .cta { margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 1199.98px) { .about { gap: 48px; } }
   @media (max-width: 809.98px) {
@@ -50,8 +51,7 @@
     .about-text .lede { font-size: 22px; line-height: 32px; }
     .about-text p { font-size: 16px; line-height: 27px; }
     .about-text h2 { font-size: 26px; line-height: 34px; margin-top: 40px; }
-    .facts-row { grid-template-columns: 1fr; gap: 20px; }
-  }
+    }
 </style>
 </head>
 <body>
@@ -67,7 +67,7 @@
   <nav class="nav" id="site-nav">
     <a href="index.html">Home</a>
     <a href="resume.html">Resume</a>
-    <a href="#">Photography</a>
+    <a href="https://steviefrisch.mypixieset.com/" target="_blank" rel="noopener">Photography</a>
     <a href="about.html" aria-current="page">About</a>
   </nav>
 </header>
@@ -86,21 +86,12 @@
     </div>
 
     <div class="about-text">
-      <p class="lede">I’m Stevie, a product designer in Boston who likes building things that bring people and places closer together.</p>
-      <p>I studied computer engineering at WPI, with a minor in business, and went on to earn a Master of Science in Experience Design at Northeastern University. Along the way I spent time in Zürich as a UX researcher, interviewing 250 students to help a university grow its study abroad enrollment.</p>
-      <p>Since then I’ve worked across research, product and code: redesigning a citizen science app used by pollinator researchers, proposing wayfinding for Nubian Square to the City of Boston, rebuilding the web platform for a rally school, and leading brand and digital experience for a disc golf company. Having an engineering background means I design with how things get built in mind, and I can usually prototype the idea myself.</p>
-
-      <h2>Outside of design</h2>
-      <p>I’m a photographer and co-founded Lune Media, a small photography business, in Worcester. I’m also an FAA Part 107 certified drone pilot, and you can usually find me on a disc golf course.</p>
-
-      <div class="facts-row">
-        <div><p class="label">Based in</p><p>Boston, MA</p></div>
-        <div><p class="label">Studied</p><p>Experience Design, Northeastern<br>Computer Engineering, WPI</p></div>
-        <div><p class="label">Focus</p><p>Product design, UX research, prototyping</p></div>
-      </div>
+      <p class="lede">I’m Stevie, a product designer currently based in Boston who likes building things that bring people and places closer together.</p>
+      <p>I studied computer science at WPI, with a minor in business, and went on to earn a Master of Science in Experience Design at Northeastern University. Along the way I spent time in Zürich as a UX researcher, interviewing 250 students to help a university grow its study abroad enrollment. Since then I’ve worked across research, product and code: redesigning a citizen science app used by pollinator researchers, proposing wayfinding for Nubian Square to the City of Boston, rebuilding the web platform for a rally school, and leading brand and digital experience for a disc golf company. Having a computer science background means I design with how things get built in mind, and I can usually prototype the idea myself.</p>
+      <p>Outside of design, I’m a freelance photographer and co-founded Lune Media, a small photography business focused on weddings and grad photos. I’m obsessed with niche sports and activities, so you’ll likely find me lawn bowling or disc golfing.</p>
 
       <div class="cta">
-        <a class="btn" href="mailto:hello@sfrisch.design">Say hello</a>
+        <a class="btn" href="mailto:steviefrisch@gmail.com">Say hello!</a>
         <a class="btn ghost" href="resume.html">View resume</a>
       </div>
     </div>
@@ -116,7 +107,7 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
-        <li><a href="#">Photography</a></li>
+        <li><a href="https://steviefrisch.mypixieset.com/" target="_blank" rel="noopener">Photography</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </div>
@@ -124,7 +115,7 @@
       <p>Let’s chat</p>
       <ul>
         <li><a href="https://www.linkedin.com/in/steven-frisch/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:hello@sfrisch.design">Email</a></li>
+        <li><a href="mailto:steviefrisch@gmail.com">Email</a></li>
       </ul>
       <p class="copyright">© <span id="year">2026</span> Stevie Frisch</p>
     </div>
